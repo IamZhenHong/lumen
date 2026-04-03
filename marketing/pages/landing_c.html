@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen — For the Obsessed</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0D0C0A;
+            --text-primary: #EDE8E0;
+            --text-secondary: #A09080;
+            --accent: #C9A84C;
+            --card-surface: #161412;
+            --border: #252018;
+            --serif: 'EB Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: var(--sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Minimal nav — almost invisible */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            letter-spacing: 0.06em;
+        }
+
+        /* HERO — austere, minimal */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 460px;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+        }
+
+        .hero-link {
+            font-size: 0.9rem;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            transition: opacity 0.2s;
+        }
+
+        .hero-link:hover { opacity: 0.7; }
+
+        /* SECTIONS */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .narrow {
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        /* THE PURSUIT — prose section */
+        .pursuit-section {
+            padding: 8rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .pursuit-prose {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .pursuit-prose strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .pursuit-coda {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-top: 2.5rem;
+            font-weight: 400;
+        }
+
+        /* THE WITNESS — emotional core */
+        .witness-section {
+            padding: 8rem 2rem;
+            background: var(--card-surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .witness-heading {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .witness-text {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .witness-reference {
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            opacity: 0.6;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* THE PRODUCT — minimal */
+        .product-section {
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .product-three-lines {
+            font-family: var(--serif);
+            font-size: 1.6rem;
+            line-height: 2.2;
+            color: var(--text-primary);
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        .product-prose {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            max-width: 520px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        /* NOT FOR EVERYONE */
+        .exclusion-section {
+            padding: 8rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .exclusion-not {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 2;
+            margin-bottom: 2.5rem;
+            opacity: 0.6;
+        }
+
+        .exclusion-yes {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        .exclusion-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .exclusion-list li {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(37, 32, 24, 0.4);
+        }
+
+        .exclusion-list li span {
+            color: var(--accent);
+            margin-right: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        /* FOOTER — just the essentials */
+        .footer {
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-tagline {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .footer-link {
+            font-size: 0.9rem;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+        }
+
+        .footer-link:hover { opacity: 0.7; }
+
+        .footer-email {
+            display: block;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            opacity: 0.4;
+        }
+
+        .footer-email:hover { opacity: 0.6; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 5rem 1.5rem 3rem; }
+            section { padding: 5rem 1.5rem; }
+            .pursuit-section,
+            .witness-section,
+            .product-section,
+            .exclusion-section { padding: 5rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Lumen</div>
+    </nav>
+
+    <!-- HERO — austere, almost empty -->
+    <section class="hero">
+        <h1>For people who can't stop.</h1>
+        <p class="hero-sub">A persistent knowledge landscape that captures everything you feed it, finds connections across time, and grows richer the deeper you go.</p>
+        <a href="#access" class="hero-link">Request access →</a>
+    </section>
+
+    <!-- THE PURSUIT -->
+    <section class="pursuit-section">
+        <div class="narrow">
+            <p class="pursuit-prose">
+                You spend most of your time inside something most people around you don't fully understand. The pursuit takes up more of you than you admit. You read deeply, you think in layers, you circle the same questions for months — sometimes years — because you know the answer is in there somewhere, you just haven't found the angle yet.
+            </p>
+            <br>
+            <p class="pursuit-prose">
+                You've tried to organise it. <strong>Notion.</strong> <strong>Obsidian.</strong> Folders. Systems. You built them with good intentions and abandoned them within weeks, because the maintenance cost more than the return. The tagging, the linking, the filing — all of it pulling you away from the actual work.
+            </p>
+            <br>
+            <p class="pursuit-prose">
+                Meanwhile, the insights that matter most keep disappearing. The connection that formed during a late-night reading session. The pattern you noticed across three different papers. The thought that felt important but dissolved before you could write it down properly.
+            </p>
+            <br>
+            <p class="pursuit-prose">
+                <strong>You keep losing the thinking that matters most because every tool you've tried asks you to be its librarian instead of doing your work.</strong>
+            </p>
+
+            <p class="pursuit-coda">Lumen is for you.</p>
+        </div>
+    </section>
+
+    <!-- THE WITNESS — emotional core -->
+    <section class="witness-section">
+        <div class="narrow">
+            <h2 class="witness-heading">The pursuit, made visible.</h2>
+
+            <p class="witness-text">
+                Imagine opening a tool after six months of use and seeing — actually seeing — the territory of your thinking. Not a list of notes. Not a folder hierarchy. A landscape. Dense where you've gone deep. Sparse where you've only begun. Connected in ways you didn't plan but immediately recognise as true.
+            </p>
+
+            <p class="witness-text">
+                You can trace how an idea evolved from a vague intuition in March to a structured argument by September. You can see the moment two separate threads of research converged into something new. You can feel the weight of accumulation — the understanding you've earned, made tangible.
+            </p>
+
+            <p class="witness-text">
+                This is the part of Lumen that people don't expect. They come for the connections. They stay because for the first time, the pursuit feels visible, held, real. Not productivity. Something closer to pride.
+            </p>
+
+            <p class="witness-reference">
+                The same philosophy as Aura for runners — an app that doesn't coach you or optimise you, but witnesses the effort and reflects it back. Lumen does this for the mind. It shows you who you're becoming.
+            </p>
+        </div>
+    </section>
+
+    <!-- THE PRODUCT — minimal, trusts the reader -->
+    <section class="product-section">
+        <div class="narrow">
+            <p class="product-three-lines">
+                Feed it anything.<br>
+                It builds the map.<br>
+                You see clearly.
+            </p>
+
+            <p class="product-prose">
+                Paste an article, a URL, a raw thought, a question. The system extracts the concepts, embeds them in your persistent landscape, and surfaces connections to everything that came before. When it finds a link between something you captured today and something from six weeks ago, it tells you — with a clear explanation of why these ideas connect. You commit what resonates. You dismiss what doesn't. The landscape grows. No filing. No tagging. No maintenance. Just the work, and the understanding that accumulates from doing it.
+            </p>
+        </div>
+    </section>
+
+    <!-- NOT FOR EVERYONE -->
+    <section class="exclusion-section">
+        <div class="narrow">
+            <p class="exclusion-not">
+                Not for casual note-takers.<br>
+                Not for productivity optimisers.<br>
+                Not for people who want AI to think for them.<br>
+                Not for anyone looking for another app to try and abandon.
+            </p>
+
+            <p class="exclusion-yes">For the people who stay up late because they're close to something.</p>
+
+            <ul class="exclusion-list">
+                <li><span>—</span> The researcher who reads papers the way other people watch television</li>
+                <li><span>—</span> The founder building around a thesis nobody else sees yet</li>
+                <li><span>—</span> The writer who has been circling the same set of ideas for years</li>
+                <li><span>—</span> The designer who studies cognitive science to understand why layouts work</li>
+                <li><span>—</span> The engineer who reads across disciplines because the answer is never where everyone else is looking</li>
+                <li><span>—</span> The self-taught researcher who gets hired at the lab they've been studying</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer" id="access">
+        <p class="footer-tagline">A place for understanding.</p>
+        <a href="#" class="footer-link">Request access →</a>
+        <a href="mailto:hello@lumen.so" class="footer-email">hello@lumen.so</a>
+    </div>
+
+</body>
+</html>

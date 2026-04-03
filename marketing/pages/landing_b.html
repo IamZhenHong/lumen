@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen — Your Understanding, Compounding</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0D0C0A;
+            --text-primary: #EDE8E0;
+            --text-secondary: #A09080;
+            --accent: #C9A84C;
+            --card-surface: #161412;
+            --border: #252018;
+            --serif: 'EB Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: var(--sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(13, 12, 10, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(37, 32, 24, 0.5);
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 0.04em;
+        }
+
+        .nav-cta {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+        }
+
+        .nav-cta:hover { opacity: 0.8; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg);
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.9rem 2.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
+        }
+
+        section { padding: 6rem 2rem; }
+
+        .section-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-heading {
+            font-family: var(--serif);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 400;
+            line-height: 1.25;
+            margin-bottom: 1.5rem;
+        }
+
+        /* COMPOUND CHART */
+        .chart-section {
+            text-align: center;
+        }
+
+        .chart-container {
+            max-width: 700px;
+            margin: 3rem auto 1.5rem;
+            position: relative;
+        }
+
+        .chart-svg {
+            width: 100%;
+            height: auto;
+        }
+
+        .chart-caption {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: 1.5rem;
+        }
+
+        /* LANDSCAPE STAGES */
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stage-card {
+            background: var(--card-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .stage-visual {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .dots-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: center;
+            align-items: center;
+            max-width: 60px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .dot.dim { opacity: 0.2; }
+        .dot.mid { opacity: 0.5; }
+        .dot.bright { opacity: 0.85; }
+
+        .stage-time {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .stage-card h3 {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* CONTRAST TABLE */
+        .contrast-section {
+            background: var(--card-surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contrast-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-top: 3rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .contrast-col {
+            padding: 2.5rem 2rem;
+        }
+
+        .contrast-col.left {
+            background: rgba(0,0,0,0.3);
+            border-right: 1px solid var(--border);
+        }
+
+        .contrast-col.right {
+            background: rgba(201, 168, 76, 0.03);
+        }
+
+        .contrast-col-header {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contrast-col.left .contrast-col-header {
+            color: var(--text-secondary);
+        }
+
+        .contrast-col.right .contrast-col-header {
+            color: var(--accent);
+        }
+
+        .contrast-item {
+            padding: 0.6rem 0;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .contrast-col.right .contrast-item {
+            color: var(--text-primary);
+        }
+
+        /* FEATURES */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-block {
+            padding: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--card-surface);
+        }
+
+        .feature-icon {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-block h3 {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-block p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* QUOTES */
+        .quotes-section { text-align: center; }
+
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .quote-card {
+            padding: 2rem;
+        }
+
+        .quote-mark {
+            font-family: var(--serif);
+            font-size: 3rem;
+            color: var(--accent);
+            opacity: 0.5;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-text {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .quote-attr {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* FOOTER CTA */
+        .footer-cta {
+            text-align: center;
+            padding: 8rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-cta h2 {
+            font-family: var(--serif);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .footer-cta .subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-size: 1rem;
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            max-width: 1080px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-logo {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-email {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .footer-email:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .stages-grid { grid-template-columns: repeat(2, 1fr); }
+            .contrast-table { grid-template-columns: 1fr; }
+            .contrast-col.left { border-right: none; border-bottom: 1px solid var(--border); }
+            .features-grid { grid-template-columns: 1fr; }
+            .quotes-grid { grid-template-columns: 1fr; }
+            section { padding: 4rem 1.5rem; }
+            nav { padding: 1rem 1.5rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Lumen</div>
+        <a href="#waitlist" class="nav-cta">Get early access →</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Five years from now, you'll have something that has never existed before.</h1>
+        <p>Every capture compounds. Every connection multiplies. Lumen is a persistent knowledge landscape where your understanding grows richer with every use — automatically, permanently.</p>
+        <a href="#waitlist" class="cta-button">Get early access</a>
+    </section>
+
+    <!-- COMPOUND CHART -->
+    <section class="chart-section">
+        <div class="section-inner">
+            <div class="section-label">The compounding mechanic</div>
+            <h2 class="section-heading">Your understanding, compounding.</h2>
+
+            <div class="chart-container">
+                <svg class="chart-svg" viewBox="0 0 700 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Grid lines -->
+                    <line x1="60" y1="280" x2="660" y2="280" stroke="#252018" stroke-width="1"/>
+                    <line x1="60" y1="220" x2="660" y2="220" stroke="#252018" stroke-width="0.5" stroke-dasharray="4 4"/>
+                    <line x1="60" y1="160" x2="660" y2="160" stroke="#252018" stroke-width="0.5" stroke-dasharray="4 4"/>
+                    <line x1="60" y1="100" x2="660" y2="100" stroke="#252018" stroke-width="0.5" stroke-dasharray="4 4"/>
+                    <line x1="60" y1="40" x2="660" y2="40" stroke="#252018" stroke-width="0.5" stroke-dasharray="4 4"/>
+
+                    <!-- X-axis labels -->
+                    <text x="60" y="300" fill="#A09080" font-family="Inter, sans-serif" font-size="11">Month 1</text>
+                    <text x="210" y="300" fill="#A09080" font-family="Inter, sans-serif" font-size="11">Month 6</text>
+                    <text x="360" y="300" fill="#A09080" font-family="Inter, sans-serif" font-size="11">Year 1</text>
+                    <text x="510" y="300" fill="#A09080" font-family="Inter, sans-serif" font-size="11">Year 3</text>
+                    <text x="630" y="300" fill="#A09080" font-family="Inter, sans-serif" font-size="11">Year 5</text>
+
+                    <!-- "Current tools" line (flat) -->
+                    <path d="M60 250 L210 242 L360 238 L510 235 L660 233" stroke="#A09080" stroke-width="2" stroke-dasharray="6 4" opacity="0.4"/>
+                    <text x="580" y="225" fill="#A09080" font-family="Inter, sans-serif" font-size="10" opacity="0.5">Current tools</text>
+
+                    <!-- "Lumen" curve (exponential) -->
+                    <path d="M60 260 C120 255, 180 245, 210 230 C260 210, 310 180, 360 150 C410 115, 460 85, 510 60 C550 42, 610 32, 660 28" stroke="#C9A84C" stroke-width="2.5" fill="none"/>
+
+                    <!-- Glow effect for Lumen line -->
+                    <path d="M60 260 C120 255, 180 245, 210 230 C260 210, 310 180, 360 150 C410 115, 460 85, 510 60 C550 42, 610 32, 660 28" stroke="#C9A84C" stroke-width="6" fill="none" opacity="0.15"/>
+
+                    <!-- End dot -->
+                    <circle cx="660" cy="28" r="4" fill="#C9A84C"/>
+
+                    <!-- Label -->
+                    <text x="600" y="18" fill="#C9A84C" font-family="Inter, sans-serif" font-size="11" font-weight="600">Lumen</text>
+
+                    <!-- Y-axis label -->
+                    <text x="20" y="160" fill="#A09080" font-family="Inter, sans-serif" font-size="10" transform="rotate(-90, 20, 160)" text-anchor="middle">Value of your landscape</text>
+                </svg>
+            </div>
+
+            <p class="chart-caption">Every capture is a deposit. Every connection is interest.</p>
+        </div>
+    </section>
+
+    <!-- LANDSCAPE STAGES -->
+    <section>
+        <div class="section-inner">
+            <div class="section-label">The landscape over time</div>
+            <h2 class="section-heading">Watch your understanding take shape.</h2>
+
+            <div class="stages-grid">
+                <div class="stage-card">
+                    <div class="stage-visual">
+                        <div class="dots-container">
+                            <div class="dot dim"></div>
+                            <div class="dot dim"></div>
+                            <div class="dot mid"></div>
+                        </div>
+                    </div>
+                    <div class="stage-time">Week 1</div>
+                    <h3>First captures.</h3>
+                    <p>A few nodes in a sparse field. The first connections begin to form between ideas you hadn't linked.</p>
+                </div>
+
+                <div class="stage-card">
+                    <div class="stage-visual">
+                        <div class="dots-container">
+                            <div class="dot dim"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot dim"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot dim"></div>
+                            <div class="dot mid"></div>
+                        </div>
+                    </div>
+                    <div class="stage-time">Month 3</div>
+                    <h3>Patterns emerge.</h3>
+                    <p>Dense regions forming around your core interests. The system starts to know your craft. Connections arrive faster.</p>
+                </div>
+
+                <div class="stage-card">
+                    <div class="stage-visual">
+                        <div class="dots-container">
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot dim"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot dim"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                        </div>
+                    </div>
+                    <div class="stage-time">Year 1</div>
+                    <h3>A genuine map.</h3>
+                    <p>Your expertise is visible, navigable, and permanently connected. You can trace the evolution of any idea through its history.</p>
+                </div>
+
+                <div class="stage-card">
+                    <div class="stage-visual">
+                        <div class="dots-container" style="max-width: 70px;">
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot mid"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                            <div class="dot bright"></div>
+                        </div>
+                    </div>
+                    <div class="stage-time">Year 5</div>
+                    <h3>Something unprecedented.</h3>
+                    <p>A living, permanent, richly connected map of a developing mind. Something that has never existed before in the history of intellectual work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTRAST -->
+    <section class="contrast-section">
+        <div class="section-inner">
+            <div class="section-label">The difference</div>
+            <h2 class="section-heading">They built for storage. We built for understanding.</h2>
+
+            <div class="contrast-table">
+                <div class="contrast-col left">
+                    <div class="contrast-col-header">Every other tool</div>
+                    <div class="contrast-item">Storage and retrieval</div>
+                    <div class="contrast-item">Manual organisation</div>
+                    <div class="contrast-item">Stateless AI — starts from zero</div>
+                    <div class="contrast-item">Search by keyword</div>
+                    <div class="contrast-item">Value stays flat over time</div>
+                    <div class="contrast-item">You maintain the system</div>
+                </div>
+                <div class="contrast-col right">
+                    <div class="contrast-col-header">Lumen</div>
+                    <div class="contrast-item">Understanding and connection</div>
+                    <div class="contrast-item">Automatic landscape building</div>
+                    <div class="contrast-item">Persistent context — always knows your craft</div>
+                    <div class="contrast-item">Discover by conceptual connection</div>
+                    <div class="contrast-item">Compounds with every capture</div>
+                    <div class="contrast-item">The system maintains itself</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section>
+        <div class="section-inner">
+            <div class="section-label">What it does</div>
+            <h2 class="section-heading">Four things, done with precision.</h2>
+
+            <div class="features-grid">
+                <div class="feature-block">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 20L14 4L24 20H4Z" stroke="#C9A84C" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>Frictionless capture.</h3>
+                    <p>Paste anything — an article, a URL, a raw thought. No filing, no folders, no tags. Capture at the speed of thinking.</p>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="8" cy="14" r="4" stroke="#C9A84C" stroke-width="1.5"/><circle cx="20" cy="14" r="4" stroke="#C9A84C" stroke-width="1.5"/><line x1="12" y1="14" x2="16" y2="14" stroke="#C9A84C" stroke-width="1.5"/></svg>
+                    </div>
+                    <h3>The bridge.</h3>
+                    <p>Connections surfaced between new captures and existing knowledge — across days, weeks, and months. The link you didn't know existed.</p>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="4" width="20" height="20" rx="4" stroke="#C9A84C" stroke-width="1.5"/><circle cx="14" cy="14" r="4" stroke="#C9A84C" stroke-width="1.5"/></svg>
+                    </div>
+                    <h3>Persistent context.</h3>
+                    <p>The AI always knows your craft. Never re-explain your domain, your interests, your thinking. Context that accumulates, never resets.</p>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 24V8L14 4L24 8V24" stroke="#C9A84C" stroke-width="1.5" stroke-linejoin="round"/><line x1="14" y1="4" x2="14" y2="24" stroke="#C9A84C" stroke-width="1.5"/></svg>
+                    </div>
+                    <h3>The chronicle.</h3>
+                    <p>Your growth made visible over time. See the shape of your understanding evolve. The pursuit, reflected back — the distance you've traveled.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="quotes-section">
+        <div class="section-inner">
+            <div class="section-label">Early access</div>
+            <h2 class="section-heading">From the first users.</h2>
+
+            <div class="quotes-grid">
+                <div class="quote-card">
+                    <div class="quote-mark">"</div>
+                    <p class="quote-text">For the first time, I can see the shape of what I know. Not the notes — the understanding underneath them.</p>
+                    <div class="quote-attr">Early access user</div>
+                </div>
+
+                <div class="quote-card">
+                    <div class="quote-mark">"</div>
+                    <p class="quote-text">It found a connection I'd been trying to make for three months. Eight seconds after I pasted an article.</p>
+                    <div class="quote-attr">Early access user</div>
+                </div>
+
+                <div class="quote-card">
+                    <div class="quote-mark">"</div>
+                    <p class="quote-text">The first tool that actually gets better the more you use it. I don't maintain anything — it just grows.</p>
+                    <div class="quote-attr">Early access user</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <section class="footer-cta" id="waitlist">
+        <h2>Your understanding, compounding.</h2>
+        <p class="subtitle">Limited early access. The earlier you start, the more valuable it becomes.</p>
+        <a href="#" class="cta-button">Get early access</a>
+
+        <div class="footer-bottom">
+            <div class="footer-logo">Lumen</div>
+            <a href="mailto:hello@lumen.so" class="footer-email">hello@lumen.so</a>
+        </div>
+    </section>
+
+</body>
+</html>

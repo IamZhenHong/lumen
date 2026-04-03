@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen — A Place for Understanding</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0D0C0A;
+            --text-primary: #EDE8E0;
+            --text-secondary: #A09080;
+            --accent: #C9A84C;
+            --card-surface: #161412;
+            --border: #252018;
+            --serif: 'EB Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: var(--sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(13, 12, 10, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(37, 32, 24, 0.5);
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 0.04em;
+        }
+
+        .nav-cta {
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            transition: opacity 0.2s;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.8;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg);
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.9rem 2.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
+        }
+
+        .hero-scroll {
+            margin-top: 4rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.5;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-heading {
+            font-family: var(--serif);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 400;
+            line-height: 1.25;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* PROBLEM SECTION */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            padding: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-surface);
+        }
+
+        .problem-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 1.2rem;
+        }
+
+        .problem-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .problem-card h3 {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .problem-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* MOMENT SECTION */
+        .moment-section {
+            background: var(--card-surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .moment-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .connection-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .connection-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .connection-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 4px rgba(201, 168, 76, 0.3); }
+            50% { box-shadow: 0 0 12px rgba(201, 168, 76, 0.6); }
+        }
+
+        .connection-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .connection-time {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-left: auto;
+        }
+
+        .capture-block {
+            background: rgba(201, 168, 76, 0.05);
+            border-left: 2px solid var(--accent);
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .capture-meta {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .capture-text {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            font-style: italic;
+        }
+
+        .connection-reason {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .moment-punchline {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            text-align: center;
+            margin-top: 2rem;
+            font-style: italic;
+        }
+
+        /* HOW IT WORKS */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            position: relative;
+        }
+
+        .step-number {
+            font-family: var(--serif);
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--accent);
+            opacity: 0.3;
+            margin-bottom: 0.5rem;
+        }
+
+        .step h3 {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+        }
+
+        .step p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* WHO SECTION */
+        .who-section {
+            text-align: center;
+        }
+
+        .who-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin: 2rem 0 2.5rem;
+            list-style: none;
+        }
+
+        .who-list li {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .who-list li:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .who-coda {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* FOOTER CTA */
+        .footer-cta {
+            text-align: center;
+            padding: 8rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-cta h2 {
+            font-family: var(--serif);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-cta p {
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-size: 1rem;
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1080px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-logo {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-email {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .footer-email:hover {
+            color: var(--accent);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .problem-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero {
+                padding: 5rem 1.5rem 3rem;
+            }
+
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Lumen</div>
+        <a href="#waitlist" class="nav-cta">Request early access →</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Your understanding is deeper than what you can access.</h1>
+        <p>Lumen is a persistent knowledge landscape that captures everything you feed it, finds connections you'd never make yourself, and grows more valuable with every use. Built for understanding, not storage.</p>
+        <a href="#waitlist" class="cta-button">Request early access</a>
+        <div class="hero-scroll">Scroll to see how it works</div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section>
+        <div class="section-inner">
+            <div class="section-label">The problem</div>
+            <h2 class="section-heading">Three ways your tools are failing your thinking.</h2>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="16" stroke="#C9A84C" stroke-width="1.5" opacity="0.6"/>
+                            <path d="M14 20L18 24L26 16" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+                            <line x1="12" y1="12" x2="28" y2="28" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>During flow, insights vanish.</h3>
+                    <p>Your best thinking happens faster than you can capture it. By the time you switch to your notes, the connection has dissolved. The insight existed — and now it doesn't.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="8" y="10" width="24" height="20" rx="3" stroke="#C9A84C" stroke-width="1.5" opacity="0.6"/>
+                            <line x1="8" y1="17" x2="32" y2="17" stroke="#C9A84C" stroke-width="1.5" opacity="0.3"/>
+                            <circle cx="20" cy="24" r="3" stroke="#C9A84C" stroke-width="1.5" opacity="0.6"/>
+                            <path d="M20 21V16" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Between sessions, AI forgets everything.</h3>
+                    <p>Every conversation with AI starts from zero. You re-explain your domain, your context, your thinking — every single time. It never accumulates. It never learns what you care about.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="8" width="12" height="10" rx="2" stroke="#C9A84C" stroke-width="1.5" opacity="0.4"/>
+                            <rect x="22" y="8" width="12" height="10" rx="2" stroke="#C9A84C" stroke-width="1.5" opacity="0.4"/>
+                            <rect x="6" y="22" width="12" height="10" rx="2" stroke="#C9A84C" stroke-width="1.5" opacity="0.4"/>
+                            <rect x="22" y="22" width="12" height="10" rx="2" stroke="#C9A84C" stroke-width="1.5" opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <h3>Across tools, knowledge fragments.</h3>
+                    <p>Notes in one app. Highlights in another. Bookmarks in the browser. The connections between these fragments — the actual understanding — exists only in your head, fading with time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE MOMENT -->
+    <section class="moment-section">
+        <div class="moment-inner">
+            <div class="section-label">The moment everything changes</div>
+            <h2 class="section-heading">Eight seconds after you capture something.</h2>
+
+            <div class="connection-card">
+                <div class="connection-header">
+                    <div class="connection-dot"></div>
+                    <span class="connection-label">Connection found</span>
+                    <span class="connection-time">8 seconds ago</span>
+                </div>
+
+                <div class="capture-block">
+                    <div class="capture-meta">Just captured</div>
+                    <div class="capture-text">"Figma's genius was removing the need for design experience entirely — anyone could use it from day one."</div>
+                </div>
+
+                <div class="capture-block">
+                    <div class="capture-meta">From 6 weeks ago</div>
+                    <div class="capture-text">"Enterprise behaviour change succeeds when you eliminate the cost of adoption, not when you prove the value of the destination."</div>
+                </div>
+
+                <div class="connection-reason">
+                    Both succeed by eliminating the cost of adoption entirely. The Figma insight isn't about design tools — it's about how new categories win: by making the first step free, not the end state compelling.
+                </div>
+            </div>
+
+            <p class="moment-punchline">That moment — that is Lumen.</p>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section>
+        <div class="section-inner">
+            <div class="section-label">How it works</div>
+            <h2 class="section-heading">Three steps. No filing. No maintenance.</h2>
+
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Feed it anything.</h3>
+                    <p>Paste text, drop a URL, write a raw thought. No folders, no tags, no organisation. Capture at the speed of thinking.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>It builds the map.</h3>
+                    <p>Concepts are extracted automatically. Each capture is placed in your growing knowledge landscape. The territory takes shape without any effort from you.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>It shows you what you missed.</h3>
+                    <p>Connections surface across time — between today and six months ago. Patterns across fragments of thinking you hadn't consciously linked. Your understanding, made visible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO IT'S FOR -->
+    <section class="who-section">
+        <div class="section-inner">
+            <div class="section-label">Who it's for</div>
+            <h2 class="section-heading">Lumen is for people already deep in something.</h2>
+
+            <ul class="who-list">
+                <li>Researchers</li>
+                <li>Writers</li>
+                <li>Founders</li>
+                <li>Designers</li>
+                <li>Engineers</li>
+                <li>Composers</li>
+                <li>Analysts</li>
+                <li>Independent thinkers</li>
+            </ul>
+
+            <p class="who-coda">Not for everyone. Exactly for you — if you've ever known the connection exists and couldn't reach it.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <section class="footer-cta" id="waitlist">
+        <h2>Your understanding is deeper than what you can access.</h2>
+        <p>Lumen is in limited early access.</p>
+        <a href="#" class="cta-button">Request early access</a>
+
+        <div class="footer-bottom">
+            <div class="footer-logo">Lumen</div>
+            <a href="mailto:hello@lumen.so" class="footer-email">hello@lumen.so</a>
+        </div>
+    </section>
+
+</body>
+</html>
