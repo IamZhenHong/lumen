@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen — Pitch & Landing Page Variations</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0D0C0A;
+            --text-primary: #EDE8E0;
+            --text-secondary: #A09080;
+            --accent: #C9A84C;
+            --card-surface: #161412;
+            --border: #252018;
+            --serif: 'EB Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: var(--sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-size: 2.4rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* RECOMMENDATION BOX */
+        .recommendation {
+            background: var(--card-surface);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .recommendation h2 {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .recommendation h3 {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 0.8rem;
+        }
+
+        .recommendation strong {
+            color: var(--text-primary);
+        }
+
+        .rec-verdict {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            font-style: italic;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: 1.5rem;
+        }
+
+        /* SECTION HEADERS */
+        .section-header {
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* PAGE GRID */
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .page-card {
+            background: var(--card-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .page-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .page-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .page-preview {
+            height: 220px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .page-preview iframe {
+            width: 200%;
+            height: 200%;
+            border: none;
+            transform: scale(0.5);
+            transform-origin: top left;
+            pointer-events: none;
+        }
+
+        .page-info {
+            padding: 1.2rem 1.5rem;
+        }
+
+        .page-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .page-title {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .page-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* NARRATIVES */
+        .narratives-section {
+            margin-bottom: 4rem;
+        }
+
+        .narrative-card {
+            background: var(--card-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .narrative-card h3 {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .narrative-audience {
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .narrative-excerpt {
+            font-family: var(--serif);
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            font-style: italic;
+        }
+
+        .narrative-link {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .narrative-link:hover { text-decoration: underline; }
+
+        /* TAGLINES */
+        .taglines-section {
+            margin-bottom: 4rem;
+        }
+
+        .tagline-group {
+            margin-bottom: 2rem;
+        }
+
+        .tagline-group-header {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .tagline-list {
+            list-style: none;
+        }
+
+        .tagline-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(37, 32, 24, 0.4);
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .tagline-num {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            min-width: 20px;
+        }
+
+        .tagline-text {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .tagline-winner {
+            border-left: 2px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        /* TOP PICKS */
+        .top-picks {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .pick-card {
+            background: var(--card-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .pick-context {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .pick-tagline {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            line-height: 1.4;
+            margin-bottom: 0.8rem;
+        }
+
+        .pick-why {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .pages-grid { grid-template-columns: 1fr; }
+            .top-picks { grid-template-columns: 1fr; }
+            .container { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Lumen — Pitch & Marketing</h1>
+        <p class="subtitle">Four landing page variations, three pitch narratives, twenty taglines, one accelerator one-pager. Open each in the browser to review.</p>
+
+        <!-- PITCH RECOMMENDATION -->
+        <div class="recommendation">
+            <h2>Pitch Recommendation — Read This First</h2>
+
+            <h3>Strongest Landing Page</h3>
+            <p><strong>Variation C — "Built for the Obsessed"</strong> is the strongest page. It will be the most polarising recommendation, but that is precisely the point. The research confirms: every breakout tool in this category — Superhuman, Arc, Aura, Roam — won by filtering hard and making the right people feel seen. Variation C does this better than any other page. The prose section ("You spend most of your time inside something most people around you don't fully understand...") is the kind of copy that gets screenshot and shared. The restraint of the design — almost austere — communicates confidence that the other pages, despite being good, do not match.</p>
+            <p><strong>However, Variation D — "The Demo Moment"</strong> is the strongest conversion page. The interactive demo makes the product tangible in a way that copy alone cannot. The ideal strategy: C for awareness and identity (social, community), D for conversion (from the waitlist link on C). A draws traffic through problem recognition (SEO, content). B arms investors.</p>
+
+            <h3>Best Tagline by Context</h3>
+            <p><strong>Landing page hero:</strong> "Your understanding is deeper than what you can access." — Surgical precision. The right person feels it immediately. No hype, no jargon, no explanation needed.</p>
+            <p><strong>Accelerator application:</strong> "They built for storage. We built for understanding." — Seven words that communicate market insight, differentiation, and category creation.</p>
+            <p><strong>Community/social:</strong> "For people who can't stop thinking about what they're building." — Self-selection disguised as a tagline. High shareability because reposting it is self-identification.</p>
+
+            <h3>Most Compelling Accelerator Angle</h3>
+            <p><strong>The compounding mechanic is the strongest angle for accelerators.</strong> It answers every question a YC partner cares about: What is the insight? (understanding, not storage). What is the moat? (compounding data flywheel — switching cost grows with engagement). Why now? (AI infrastructure viability). What is the business model? (two-tier subscription with clear value segmentation). The accelerator one-pager leads with the problem and competitive insight, then reveals the compounding mechanic as the defensibility story.</p>
+
+            <h3>Top 3 Improvements</h3>
+            <p><strong>1. Real user validation.</strong> The placeholder testimonials need to be replaced with real quotes from real early users. The copy is good — but a single genuine testimonial from someone who experienced the connection moment would be more persuasive than everything else on the page combined.</p>
+            <p><strong>2. Video or GIF of the actual product.</strong> The interactive demo on Page D simulates the experience, but a 15-second screen recording of the real product finding a real connection would be transformative. "See it work" beats "imagine it working."</p>
+            <p><strong>3. The founder's voice.</strong> Research strongly suggests that breakout tools in this category succeed when a visible, opinionated founder embodies the product's values. None of these pages have that yet. An "About" section or a short letter from the founder — explaining why this matters to them personally — would add the conviction that makes the difference between "interesting tool" and "I want to be part of this."</p>
+
+            <h3>What Is Missing from the Product Story</h3>
+            <p>The pitch currently lacks a clear "Why Now" narrative tied to the founder's personal experience. The research shows that every successful new-category tool was pitched through a founder's genuine frustration. Notion had Ivan Zhao's vision of computing history. Roam had Conor White-Sullivan's reading problem. Superhuman had Rahul Vohra's email overwhelm. Lumen needs its equivalent: the specific moment when the founder realised that every knowledge tool was solving the wrong problem.</p>
+
+            <p class="rec-verdict">The pitch is strong. The copy is precise. The design is consistent. What it needs now is proof — a real user who experienced the connection moment and can't go back, a real product demo, and a real founder voice. These are not design problems. They are execution problems. Everything else is in place.</p>
+        </div>
+
+        <!-- LANDING PAGES -->
+        <div class="section-header">Landing Page Variations</div>
+
+        <div class="pages-grid">
+            <div class="page-card">
+                <a href="pages/landing_a.html">
+                    <div class="page-preview">
+                        <iframe src="pages/landing_a.html" loading="lazy"></iframe>
+                    </div>
+                    <div class="page-info">
+                        <div class="page-badge">Variation A</div>
+                        <div class="page-title">The Understanding Gap</div>
+                        <div class="page-desc">Problem-first. Names the frustration. The demo moment as proof. Best for: Product Hunt, HN, researcher communities.</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="page-card">
+                <a href="pages/landing_b.html">
+                    <div class="page-preview">
+                        <iframe src="pages/landing_b.html" loading="lazy"></iframe>
+                    </div>
+                    <div class="page-info">
+                        <div class="page-badge">Variation B</div>
+                        <div class="page-title">The Compounding Mind</div>
+                        <div class="page-desc">Long-term value. Compound interest visualization. Contrast table. Best for: investors, accelerator decks, newsletter content.</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="page-card">
+                <a href="pages/landing_c.html">
+                    <div class="page-preview">
+                        <iframe src="pages/landing_c.html" loading="lazy"></iframe>
+                    </div>
+                    <div class="page-info">
+                        <div class="page-badge">Variation C — Recommended</div>
+                        <div class="page-title">Built for the Obsessed</div>
+                        <div class="page-desc">Identity-first. Austere. Written directly to the user. Best for: cult following, word of mouth, community building.</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="page-card">
+                <a href="pages/landing_d.html">
+                    <div class="page-preview">
+                        <iframe src="pages/landing_d.html" loading="lazy"></iframe>
+                    </div>
+                    <div class="page-info">
+                        <div class="page-badge">Variation D — Best Conversion</div>
+                        <div class="page-title">The Demo Moment</div>
+                        <div class="page-desc">Product-led. Interactive demo. Show, don't tell. Best for: conversion from awareness, waitlist page.</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ACCELERATOR ONE-PAGER -->
+        <div class="section-header">Accelerator Application</div>
+
+        <div class="pages-grid" style="grid-template-columns: 1fr;">
+            <div class="page-card">
+                <a href="pages/accelerator_onepager.html">
+                    <div class="page-preview" style="height: 160px;">
+                        <iframe src="pages/accelerator_onepager.html" loading="lazy"></iframe>
+                    </div>
+                    <div class="page-info">
+                        <div class="page-badge">One-Pager</div>
+                        <div class="page-title">Accelerator Application Document</div>
+                        <div class="page-desc">Clean, text-forward, professional. White background for readability. Covers: problem, insight, product (five power functions), market, business model, what's built, what's needed.</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- PITCH NARRATIVES -->
+        <div class="section-header">Pitch Narratives</div>
+        <div class="narratives-section">
+
+            <div class="narrative-card">
+                <h3>Narrative 1 — Early User Pitch</h3>
+                <div class="narrative-audience">For: landing page hero, Product Hunt, direct to users</div>
+                <p class="narrative-excerpt">"You've done the reading. You've had the insights. You've written the notes, saved the bookmarks, highlighted the passages. And you've lost most of it — not because you didn't save it, but because saving was never the actual problem..."</p>
+                <a href="#" class="narrative-link" onclick="document.getElementById('narrativeFull1').style.display = document.getElementById('narrativeFull1').style.display === 'block' ? 'none' : 'block'; return false;">Read full narrative →</a>
+                <div id="narrativeFull1" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <p class="narrative-excerpt">The problem is that understanding doesn't live in individual notes. It lives in the connections between them. The link between an article you read this morning and a thought you had six weeks ago. The pattern across three separate research threads that you can feel but can't quite articulate. Every knowledge tool ever built has treated this as a storage problem. File it. Tag it. Search it later. But the gap between what you actually understand and what you can retrieve and use keeps growing. Lumen is built for understanding, not storage. You paste something — an article, a URL, a raw thought. Eight seconds later, the system surfaces a connection to something from six weeks ago. Not a keyword match. A conceptual bridge. That moment — the system proving it understands the territory of your thinking — is what changes the way you work.</p>
+                </div>
+            </div>
+
+            <div class="narrative-card">
+                <h3>Narrative 2 — Accelerator Pitch</h3>
+                <div class="narrative-audience">For: YC application, accelerator programs</div>
+                <p class="narrative-excerpt">"Lumen is a persistent knowledge landscape for people doing serious intellectual and creative work. We serve researchers, writers, founders, and designers — people who consume and produce large volumes of complex information. Our insight: everyone has been building for storage. We are building for understanding..."</p>
+                <a href="#" class="narrative-link" onclick="document.getElementById('narrativeFull2').style.display = document.getElementById('narrativeFull2').style.display === 'block' ? 'none' : 'block'; return false;">Read full narrative →</a>
+                <div id="narrativeFull2" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <p class="narrative-excerpt">The compounding mechanic is our key defensibility. Lumen gets more valuable with every capture. After a year of use, a researcher has a genuine, navigable map of their developing expertise — something that has never existed before and cannot be replicated by switching to a competitor. The switching cost is not data lock-in; it is accumulated understanding. Why now: the AI infrastructure required for real-time concept extraction and cross-temporal connection finding has only become viable in the last eighteen months. Business model: two-tier subscription. Base tier provides the mental aesthetics layer. Premium tier adds the full intellectual engine.</p>
+                </div>
+            </div>
+
+            <div class="narrative-card">
+                <h3>Narrative 3 — Investor One-Pager</h3>
+                <div class="narrative-audience">For: investor conversations, fundraising memo</div>
+                <p class="narrative-excerpt">"Knowledge work represents the fastest-growing segment of the global workforce, and the tools serving it have not fundamentally changed in a decade. Notion is worth $10B solving organisation. Obsidian has millions of users solving linking. Neither solves understanding..."</p>
+                <a href="#" class="narrative-link" onclick="document.getElementById('narrativeFull3').style.display = document.getElementById('narrativeFull3').style.display === 'block' ? 'none' : 'block'; return false;">Read full narrative →</a>
+                <div id="narrativeFull3" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <p class="narrative-excerpt">Lumen's defensibility comes from a compounding data flywheel. Every capture enriches the landscape. After months of use, a user's landscape becomes genuinely irreplaceable — not because of data lock-in, but because the accumulated pattern of connections represents a map of their understanding that cannot be rebuilt elsewhere. In five years, a serious Lumen user will have something that has never existed: a complete, navigable, permanently connected map of a developing expertise. Two-tier subscription: base (~$8/month) for mental aesthetics, premium (~$25/month) for the full intellectual engine.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAGLINES -->
+        <div class="section-header">Tagline Variations</div>
+        <div class="taglines-section">
+
+            <!-- TOP PICKS -->
+            <div class="top-picks">
+                <div class="pick-card">
+                    <div class="pick-context">Landing page hero</div>
+                    <div class="pick-tagline">Your understanding is deeper than what you can access.</div>
+                    <div class="pick-why">Names the problem with surgical precision. The right person feels it immediately.</div>
+                </div>
+                <div class="pick-card">
+                    <div class="pick-context">Accelerator application</div>
+                    <div class="pick-tagline">They built for storage. We built for understanding.</div>
+                    <div class="pick-why">Seven words. Market insight, differentiation, and category creation.</div>
+                </div>
+                <div class="pick-card">
+                    <div class="pick-context">Community / social</div>
+                    <div class="pick-tagline">For people who can't stop thinking about what they're building.</div>
+                    <div class="pick-why">Self-selection disguised as a tagline. Reposting = self-identification.</div>
+                </div>
+            </div>
+
+            <div class="tagline-group">
+                <div class="tagline-group-header">Group A — Problem-led</div>
+                <ul class="tagline-list">
+                    <li class="tagline-winner"><span class="tagline-num">A1</span><span class="tagline-text">Your understanding is deeper than what you can access.</span></li>
+                    <li><span class="tagline-num">A2</span><span class="tagline-text">You've already done the thinking. You just can't find it.</span></li>
+                    <li><span class="tagline-num">A3</span><span class="tagline-text">Every tool you've tried was built for storage. Your mind needs something else.</span></li>
+                    <li><span class="tagline-num">A4</span><span class="tagline-text">The gap between what you know and what you can use is the problem nobody solved.</span></li>
+                    <li><span class="tagline-num">A5</span><span class="tagline-text">Your best thinking is scattered across a hundred places. None of them talk to each other.</span></li>
+                </ul>
+            </div>
+
+            <div class="tagline-group">
+                <div class="tagline-group-header">Group B — Identity-led</div>
+                <ul class="tagline-list">
+                    <li class="tagline-winner"><span class="tagline-num">B1</span><span class="tagline-text">For people who can't stop thinking about what they're building.</span></li>
+                    <li><span class="tagline-num">B2</span><span class="tagline-text">Built for the obsessed.</span></li>
+                    <li><span class="tagline-num">B3</span><span class="tagline-text">For the person who reads the references at the bottom of the article.</span></li>
+                    <li><span class="tagline-num">B4</span><span class="tagline-text">You don't need another note-taking app. You need a place that keeps up with you.</span></li>
+                    <li><span class="tagline-num">B5</span><span class="tagline-text">The tool for people whose browser has 47 tabs open right now.</span></li>
+                </ul>
+            </div>
+
+            <div class="tagline-group">
+                <div class="tagline-group-header">Group C — Outcome-led</div>
+                <ul class="tagline-list">
+                    <li><span class="tagline-num">C1</span><span class="tagline-text">A map of everything you've ever understood.</span></li>
+                    <li><span class="tagline-num">C2</span><span class="tagline-text">See the shape of what you know.</span></li>
+                    <li><span class="tagline-num">C3</span><span class="tagline-text">Your understanding, compounding.</span></li>
+                    <li><span class="tagline-num">C4</span><span class="tagline-text">A living record of a developing mind.</span></li>
+                    <li><span class="tagline-num">C5</span><span class="tagline-text">Five years from now, you'll have something that has never existed before.</span></li>
+                </ul>
+            </div>
+
+            <div class="tagline-group">
+                <div class="tagline-group-header">Group D — Contrast-led</div>
+                <ul class="tagline-list">
+                    <li><span class="tagline-num">D1</span><span class="tagline-text">Not a notebook. A landscape.</span></li>
+                    <li><span class="tagline-num">D2</span><span class="tagline-text">Every AI starts from zero. Lumen remembers everything.</span></li>
+                    <li class="tagline-winner"><span class="tagline-num">D3</span><span class="tagline-text">They built for storage. We built for understanding.</span></li>
+                    <li><span class="tagline-num">D4</span><span class="tagline-text">Notes decay. Understanding compounds.</span></li>
+                    <li><span class="tagline-num">D5</span><span class="tagline-text">The first knowledge tool that gets better the more you use it — without you maintaining it.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Lumen Pitch & Marketing — All files in /marketing/</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

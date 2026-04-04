@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen — See It Work</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0D0C0A;
+            --text-primary: #EDE8E0;
+            --text-secondary: #A09080;
+            --accent: #C9A84C;
+            --card-surface: #161412;
+            --border: #252018;
+            --serif: 'EB Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: var(--sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(13, 12, 10, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(37, 32, 24, 0.5);
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 0.04em;
+        }
+
+        .nav-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* HERO */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .hero h1 strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* DEMO SECTION */
+        .demo-section {
+            padding: 2rem 2rem 6rem;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .demo-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* Capture Input */
+        .capture-input-wrapper {
+            background: var(--card-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.3s;
+        }
+
+        .capture-input-wrapper.active {
+            border-color: rgba(201, 168, 76, 0.3);
+        }
+
+        .capture-input-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .capture-input-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        .capture-type-badge {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--accent);
+            background: rgba(201, 168, 76, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            letter-spacing: 0.03em;
+        }
+
+        .capture-textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            resize: none;
+            outline: none;
+            min-height: 80px;
+        }
+
+        .capture-textarea::placeholder {
+            color: rgba(160, 144, 128, 0.4);
+        }
+
+        .capture-btn {
+            display: block;
+            width: 100%;
+            background: var(--accent);
+            color: var(--bg);
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+        }
+
+        .capture-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
+        }
+
+        .capture-btn:disabled {
+            opacity: 0.5;
+            cursor: default;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Processing state */
+        .processing-bar {
+            display: none;
+            margin-top: 1.5rem;
+        }
+
+        .processing-bar.visible { display: block; }
+
+        .processing-status {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .processing-spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .processing-text {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .processing-progress {
+            height: 2px;
+            background: var(--border);
+            border-radius: 1px;
+            overflow: hidden;
+        }
+
+        .processing-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 1px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Result cards */
+        .result-area {
+            margin-top: 1.5rem;
+        }
+
+        .capture-result-card {
+            background: var(--card-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .capture-result-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .result-title {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .result-time {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        .concepts-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+        }
+
+        .concept-tag {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--accent);
+            background: rgba(201, 168, 76, 0.08);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        /* Connection card */
+        .connection-result-card {
+            background: var(--card-surface);
+            border: 1px solid rgba(201, 168, 76, 0.25);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .connection-result-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .connection-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .connection-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 4px rgba(201, 168, 76, 0.3); }
+            50% { box-shadow: 0 0 14px rgba(201, 168, 76, 0.6); }
+        }
+
+        .connection-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .connected-captures {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .connected-capture {
+            background: rgba(201, 168, 76, 0.04);
+            border-left: 2px solid var(--accent);
+            padding: 0.8rem 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .connected-meta {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+        }
+
+        .connected-text {
+            font-family: var(--serif);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .connection-reason {
+            font-family: var(--serif);
+            font-size: 1rem;
+            color: var(--text-primary);
+            line-height: 1.65;
+            padding-top: 1rem;
+            margin-top: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .connection-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .action-btn {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn.commit {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .action-btn.commit:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .action-btn:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+        }
+
+        /* Demo explanation */
+        .demo-explanation {
+            text-align: center;
+            padding: 1rem 0 0;
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+
+        .demo-explanation.visible { opacity: 1; }
+
+        .demo-explanation p {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* FEATURES SECTION */
+        .features-section {
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .features-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .section-heading {
+            font-family: var(--serif);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 400;
+            line-height: 1.25;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .scale-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .scale-card {
+            background: var(--card-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+        }
+
+        .scale-saw {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--accent);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .scale-card h3 {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .scale-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .arrow-down {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            opacity: 0.3;
+            padding: 0.5rem 0;
+        }
+
+        .scale-means {
+            font-family: var(--serif);
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
+            line-height: 1.6;
+        }
+
+        /* QUOTES */
+        .quotes-section {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1080px;
+            margin: 3rem auto 0;
+        }
+
+        .quote-card { padding: 1.5rem; }
+
+        .quote-mark {
+            font-family: var(--serif);
+            font-size: 3rem;
+            color: var(--accent);
+            opacity: 0.4;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-text {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+        }
+
+        .quote-attr {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* FINAL CTA */
+        .final-cta {
+            text-align: center;
+            padding: 8rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .final-cta h2 {
+            font-family: var(--serif);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .final-cta .punchline {
+            font-family: var(--serif);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg);
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.9rem 2.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            max-width: 1080px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-logo {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-email {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .footer-email:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .scale-grid { grid-template-columns: 1fr; }
+            .quotes-grid { grid-template-columns: 1fr; }
+            .hero { padding: 6rem 1.5rem 2rem; }
+            .demo-section { padding: 1rem 1.5rem 4rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Lumen</div>
+        <span class="nav-sub">The knowledge landscape for serious work</span>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1><strong>Lumen</strong> — the knowledge landscape for serious creative and intellectual work. <span style="color: var(--text-secondary);">Try the demo below.</span></h1>
+    </section>
+
+    <!-- INTERACTIVE DEMO -->
+    <section class="demo-section">
+        <div class="demo-label">Live demo</div>
+
+        <div class="capture-input-wrapper" id="captureWrapper">
+            <div class="capture-input-header">
+                <span class="capture-input-label">Capture anything</span>
+                <span class="capture-type-badge">ARTICLE</span>
+            </div>
+            <textarea class="capture-textarea" id="captureText" placeholder="Paste anything. Try it.">Figma's genius was never about being a better design tool. It was about removing the requirement for design experience entirely. Anyone could open Figma and start working from day one — no installation, no learning curve, no permission needed. They didn't compete on features. They competed on the cost of adoption being zero.</textarea>
+        </div>
+
+        <button class="capture-btn" id="captureBtn" onclick="runDemo()">Capture</button>
+
+        <!-- Processing -->
+        <div class="processing-bar" id="processingBar">
+            <div class="processing-status">
+                <div class="processing-spinner"></div>
+                <span class="processing-text" id="processingText">Extracting concepts...</span>
+            </div>
+            <div class="processing-progress">
+                <div class="processing-fill" id="processingFill"></div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="result-area">
+            <!-- Capture card -->
+            <div class="capture-result-card" id="captureCard">
+                <div class="result-header">
+                    <span class="result-title">Figma's Zero-Cost Adoption Strategy</span>
+                    <span class="result-time">Just now</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">Figma succeeded by eliminating the need for design experience — competing on zero adoption cost rather than feature superiority.</p>
+                <div class="concepts-row">
+                    <span class="concept-tag">adoption cost</span>
+                    <span class="concept-tag">product positioning</span>
+                    <span class="concept-tag">category creation</span>
+                    <span class="concept-tag">zero friction</span>
+                    <span class="concept-tag">competitive strategy</span>
+                </div>
+            </div>
+
+            <!-- Connection card -->
+            <div class="connection-result-card" id="connectionCard">
+                <div class="connection-header">
+                    <div class="connection-dot"></div>
+                    <span class="connection-label">Connection found</span>
+                </div>
+
+                <div class="connected-captures">
+                    <div class="connected-capture">
+                        <div class="connected-meta">Just captured</div>
+                        <div class="connected-text">"Figma competed on the cost of adoption being zero."</div>
+                    </div>
+
+                    <div class="connected-capture">
+                        <div class="connected-meta">From your landscape — 6 weeks ago</div>
+                        <div class="connected-text">"Enterprise behaviour change succeeds when you eliminate the cost of adoption, not when you prove the value of the destination."</div>
+                    </div>
+                </div>
+
+                <div class="connection-reason">
+                    Both insights share the same structural argument: new categories win by making the first step free, not the end state compelling. Figma didn't prove design tools were better — they made the first interaction costless. Your earlier note about enterprise behaviour change identifies the same principle at a higher abstraction: the barrier to adoption, not the promise of value, is what determines whether a new way of working spreads.
+                </div>
+
+                <div class="connection-actions">
+                    <button class="action-btn commit">Commit to landscape</button>
+                    <button class="action-btn">Dismiss</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explanation -->
+        <div class="demo-explanation" id="demoExplanation">
+            <p>This is what happens every time you capture something. The system connects the new to what came before — across days, weeks, and months. Automatically. Permanently.</p>
+        </div>
+    </section>
+
+    <!-- WHAT THIS MEANS AT SCALE -->
+    <section class="features-section">
+        <div class="features-inner">
+            <div class="section-label">What you just saw</div>
+            <h2 class="section-heading">Now imagine this after a thousand captures.</h2>
+
+            <div class="scale-grid">
+                <div class="scale-card">
+                    <div class="scale-saw">What you saw</div>
+                    <h3>A concept extracted in seconds.</h3>
+                    <p>Five tags pulled from a single paragraph — no manual labelling, no filing.</p>
+                    <div class="arrow-down">↓</div>
+                    <p class="scale-means">At scale: thousands of concepts mapped automatically across your entire intellectual landscape. Searchable by meaning, not keyword.</p>
+                </div>
+
+                <div class="scale-card">
+                    <div class="scale-saw">What you saw</div>
+                    <h3>A connection across six weeks.</h3>
+                    <p>Two ideas from different contexts linked by structural similarity.</p>
+                    <div class="arrow-down">↓</div>
+                    <p class="scale-means">At scale: connections surfacing across months and years. Patterns you've been circling without knowing it, made visible. The system finds what you missed.</p>
+                </div>
+
+                <div class="scale-card">
+                    <div class="scale-saw">What you saw</div>
+                    <h3>A reason that made sense.</h3>
+                    <p>Not a keyword match — a genuine explanation of why these ideas relate.</p>
+                    <div class="arrow-down">↓</div>
+                    <p class="scale-means">At scale: an AI that knows your craft, your interests, your intellectual territory. Context that compounds with every capture. Never start from zero again.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTES -->
+    <section class="quotes-section">
+        <div class="section-label">Early access</div>
+        <h2 class="section-heading">From the first users.</h2>
+
+        <div class="quotes-grid">
+            <div class="quote-card">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">For the first time, I can see the shape of what I know. Not the notes — the understanding underneath them.</p>
+                <div class="quote-attr">Early access user</div>
+            </div>
+            <div class="quote-card">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">It found a connection I'd been trying to make for three months. Eight seconds after I pasted an article.</p>
+                <div class="quote-attr">Early access user</div>
+            </div>
+            <div class="quote-card">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">The first tool that actually gets better the more you use it. I don't maintain anything — it just grows.</p>
+                <div class="quote-attr">Early access user</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta" id="waitlist">
+        <h2>You just saw what Lumen does in ten seconds.</h2>
+        <p class="punchline">Imagine what it does in ten months.</p>
+        <a href="#" class="cta-button">Request early access</a>
+
+        <div class="footer-bottom">
+            <div class="footer-logo">Lumen</div>
+            <a href="mailto:hello@lumen.so" class="footer-email">hello@lumen.so</a>
+        </div>
+    </section>
+
+    <script>
+        let demoRun = false;
+
+        function runDemo() {
+            if (demoRun) return;
+            demoRun = true;
+
+            const btn = document.getElementById('captureBtn');
+            const wrapper = document.getElementById('captureWrapper');
+            const processingBar = document.getElementById('processingBar');
+            const processingText = document.getElementById('processingText');
+            const processingFill = document.getElementById('processingFill');
+            const captureCard = document.getElementById('captureCard');
+            const connectionCard = document.getElementById('connectionCard');
+            const demoExplanation = document.getElementById('demoExplanation');
+
+            // Disable button
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+
+            // Fade input
+            wrapper.style.opacity = '0.5';
+            wrapper.style.transition = 'opacity 0.5s';
+
+            // Show processing
+            processingBar.classList.add('visible');
+            processingFill.style.width = '20%';
+
+            // Step 1: Extracting concepts (1.5s)
+            setTimeout(() => {
+                processingFill.style.width = '50%';
+                processingText.textContent = 'Mapping to landscape...';
+            }, 1200);
+
+            // Step 2: Show capture card (2.5s)
+            setTimeout(() => {
+                processingFill.style.width = '75%';
+                processingText.textContent = 'Searching for connections...';
+                captureCard.classList.add('visible');
+            }, 2200);
+
+            // Step 3: Show connection card (4s)
+            setTimeout(() => {
+                processingFill.style.width = '100%';
+                processingText.textContent = 'Connection found.';
+                document.querySelector('.processing-spinner').style.animation = 'none';
+                document.querySelector('.processing-spinner').style.borderColor = 'var(--accent)';
+            }, 3500);
+
+            setTimeout(() => {
+                connectionCard.classList.add('visible');
+            }, 4000);
+
+            // Step 4: Show explanation (5.5s)
+            setTimeout(() => {
+                demoExplanation.classList.add('visible');
+                btn.textContent = 'Captured';
+                btn.style.background = 'var(--border)';
+                btn.style.color = 'var(--text-secondary)';
+            }, 5500);
+        }
+
+        // Focus the textarea on load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('captureWrapper').classList.add('active');
+        });
+    </script>
+
+</body>
+</html>

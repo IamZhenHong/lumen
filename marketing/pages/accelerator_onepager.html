@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen — One-Pager</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #F5F2EE;
+            --text-primary: #1A1815;
+            --text-secondary: #5C5549;
+            --accent: #9A7E3C;
+            --border: #D8D2C8;
+            --serif: 'EB Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: var(--serif);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* HEADER */
+        .header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--text-primary);
+        }
+
+        .header h1 {
+            font-family: var(--serif);
+            font-size: 2.4rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.3rem;
+        }
+
+        .header .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* SECTIONS */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* FUNCTION LIST */
+        .function-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .function-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(216, 210, 200, 0.5);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .function-list li strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .function-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* TIERS */
+        .tiers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .tier {
+            padding: 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .tier-name {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .tier-price {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tier p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* CONTACT */
+        .contact {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--text-primary);
+            text-align: center;
+        }
+
+        .contact .email {
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .contact .email:hover {
+            text-decoration: underline;
+        }
+
+        @media print {
+            body { padding: 2rem 1rem; font-size: 11pt; }
+            .header h1 { font-size: 24pt; }
+            .section h2 { font-size: 8pt; }
+            .section p { font-size: 10.5pt; }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 2rem 1.5rem; }
+            .tiers { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>LUMEN</h1>
+        <p class="subtitle">A place for understanding.</p>
+    </div>
+
+    <div class="section">
+        <h2>The Problem</h2>
+        <p>Every person doing serious intellectual or creative work — researchers, writers, founders, designers — faces the same compounding crisis: the gap between what they understand and what they can access is growing faster than their tools can close it.</p>
+        <p>Understanding doesn't live in individual notes. It lives in the connections between them — connections that form during flow and dissolve between sessions, that span weeks and months of accumulated thinking, that no filing system has ever been able to preserve. Every knowledge tool ever built treats this as a storage problem: file it, tag it, search it later. But finding a note is not the same as seeing how it connects to everything else you know. The result: insights vanish during deep work because capture is too slow. AI tools forget everything between conversations, forcing users to re-explain their domain every session. Knowledge is fragmented across a dozen apps that never talk to each other. The actual understanding — the living web of connections — exists only in the user's head, and degrades with time.</p>
+    </div>
+
+    <div class="section">
+        <h2>The Insight</h2>
+        <p>Every existing tool has been built for storage. Lumen is built for understanding. This is not a feature difference — it is a category difference. Storage asks: "How do I find what I saved?" Understanding asks: "How do I serve the thinking I'm building?" Nobody has built for understanding. They have all built for storage. The AI infrastructure to change this — real-time concept extraction, semantic embedding, cross-temporal connection finding — has only become viable in the last eighteen months.</p>
+    </div>
+
+    <div class="section">
+        <h2>The Product</h2>
+        <p>Lumen is a persistent informational landscape. Users feed it anything — articles, URLs, raw thoughts, questions — with zero organisation required. The system processes each capture automatically, building a growing map of the user's knowledge territory.</p>
+
+        <ul class="function-list">
+            <li><strong>The Bridge</strong> — Detects non-obvious connections between new captures and existing knowledge, spanning weeks or months, with natural-language explanations of why these ideas relate.</li>
+            <li><strong>The Coherence</strong> — Pattern clustering across captures. Surfaces the recurring structures in a user's thinking that they haven't consciously identified.</li>
+            <li><strong>The Articulation</strong> — Maps a user's informal thinking to formal literature and established theory. Bridges the gap between intuition and rigour.</li>
+            <li><strong>The Edge</strong> — Knowledge gap analysis. Identifies what a user doesn't know relative to the territory they're exploring, with targeted entry points.</li>
+            <li><strong>Illuminating Encounter</strong> — Recommends foundational concepts from adjacent domains that would strengthen or challenge the user's existing landscape.</li>
+        </ul>
+
+        <p>The core loop: capture → extract → embed → connect → surface. Every capture enriches the landscape. Every connection increases its density. The user commits connections that resonate and dismisses those that don't. The system learns from both signals. After months of use, the landscape becomes a genuine, navigable map of a developing expertise.</p>
+    </div>
+
+    <div class="section">
+        <h2>The Market</h2>
+        <p>Every person doing serious intellectual or creative work. Initially: founders, researchers, writers, designers — people who feel the pain most acutely and have the highest willingness to pay for tools that make them sharper. The broader knowledge work market is growing rapidly, and the incumbent tools (Notion, Obsidian, Roam) are all built around the storage paradigm. None has attempted to build for understanding.</p>
+        <p>Why now: the AI models required for real-time semantic connection finding are fast enough, cheap enough, and capable enough to deliver the connection moment in seconds. This was not technically feasible two years ago. The market is simultaneously experiencing peak frustration with AI statelessness — every ChatGPT conversation starting from zero — creating demand for persistent, context-aware AI tools.</p>
+    </div>
+
+    <div class="section">
+        <h2>The Business</h2>
+
+        <div class="tiers">
+            <div class="tier">
+                <div class="tier-name">Base — ~$8/month</div>
+                <div class="tier-price">The Chronicle</div>
+                <p>Mental aesthetics layer: growth visualisation, pursuit tracking, the emotional experience of watching understanding accumulate. Broader market of ambitious individuals.</p>
+            </div>
+            <div class="tier">
+                <div class="tier-name">Premium — ~$25/month</div>
+                <div class="tier-price">The Landscape</div>
+                <p>Full intellectual engine: concept extraction, connection surfacing, landscape navigation, persistent AI context. Serious practitioners with high willingness to pay.</p>
+            </div>
+        </div>
+
+        <p>The compounding data flywheel is the core defensibility. Every capture enriches the landscape. After a year of use, a user's landscape represents accumulated understanding that cannot be replicated by switching to a competitor. The switching cost is not data lock-in — it is accumulated understanding. This moat deepens linearly with engagement.</p>
+    </div>
+
+    <div class="section">
+        <h2>What We Have Built</h2>
+        <p>Working MVP with all five power functions implemented. FastAPI backend with Supabase (Postgres + pgvector) for persistent semantic storage. Claude API for reasoning and connection generation. OpenAI embeddings for semantic indexing. React frontend with real-time feed, capture input, connection cards, and semantic search. Background job scheduler for daily and weekly synthesis tasks. The core loop — capture, extract, connect, surface — is functional end to end.</p>
+    </div>
+
+    <div class="section">
+        <h2>What We Are Looking For</h2>
+        <p>Partners who understand that category creation takes patience and precision. We are building something that does not yet have a name in most people's vocabulary — a persistent knowledge landscape that compounds understanding over time. We need support in finding our first thousand obsessed users, refining the product with their feedback, and building the infrastructure to scale the connection-finding engine. We are not optimising an existing workflow. We are defining a new one.</p>
+    </div>
+
+    <div class="contact">
+        <a href="mailto:hello@lumen.so" class="email">hello@lumen.so</a>
+    </div>
+
+</body>
+</html>
