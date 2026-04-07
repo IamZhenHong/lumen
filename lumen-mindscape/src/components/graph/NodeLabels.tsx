@@ -8,17 +8,20 @@ export function NodeLabels() {
   const bridges = useGraphStore((s) => s.bridges);
   const cameraZoom = useGraphStore((s) => s.cameraZoom);
   const hoveredNodeId = useGraphStore((s) => s.hoveredNodeId);
+  const selectedNodeId = useGraphStore((s) => s.selectedNodeId);
 
   const labelsToShow = useMemo(() => {
     const labels: { id: string; title: string; position: [number, number]; type: "capture" | "bridge" }[] = [];
 
     if (cameraZoom < 30) {
+      // Near zoom: show all loaded captures
       for (const [, cap] of allCaptures) {
         if (cap.title) {
           labels.push({ id: cap.id, title: cap.title, position: cap.position, type: "capture" });
         }
       }
-    } else if (cameraZoom < 50) {
+    } else {
+      // All zoom levels: always show landmarks
       for (const lm of landmarks) {
         if (lm.title) {
           labels.push({ id: lm.id, title: lm.title, position: lm.position, type: "capture" });
@@ -26,6 +29,7 @@ export function NodeLabels() {
       }
     }
 
+    // Always show bridge labels
     for (const bridge of bridges) {
       labels.push({ id: bridge.id, title: bridge.name, position: bridge.position, type: "bridge" });
     }
@@ -35,28 +39,39 @@ export function NodeLabels() {
 
   return (
     <group>
-      {labelsToShow.map((label) => (
-        <Html
-          key={label.id}
-          position={[label.position[0], label.position[1], 0.3]}
-          center
-          distanceFactor={15}
-          style={{ pointerEvents: "none" }}
-        >
-          <div
-            className={`
-              text-xs whitespace-nowrap max-w-[120px] truncate px-1.5 py-0.5 rounded
-              ${label.type === "bridge"
-                ? "text-[#D4B85A] font-serif font-medium"
-                : "text-lumen-secondary font-sans"
-              }
-              ${hoveredNodeId === label.id ? "opacity-100 bg-[#1A1610]/80" : "opacity-70"}
-            `}
+      {labelsToShow.map((label) => {
+        const isHovered = hoveredNodeId === label.id;
+        const isSelected = selectedNodeId === label.id;
+
+        return (
+          <Html
+            key={label.id}
+            position={[label.position[0], label.position[1], 1.2]}
+            center
+            distanceFactor={12}
+            style={{ pointerEvents: "none" }}
           >
-            {label.title}
-          </div>
-        </Html>
-      ))}
+            <div
+              className={`
+                whitespace-nowrap max-w-[160px] truncate px-2 py-1 rounded
+                transition-all duration-150
+                ${label.type === "bridge"
+                  ? "text-xs text-[#D4B85A] font-serif font-medium"
+                  : "text-sm text-lumen-primary font-serif"
+                }
+                ${isSelected
+                  ? "opacity-100 bg-[#1A1610]/90 border border-[#C9A84C]/30"
+                  : isHovered
+                    ? "opacity-100 bg-[#1A1610]/80"
+                    : "opacity-80 bg-[#0D0C0A]/50"
+                }
+              `}
+            >
+              {label.title}
+            </div>
+          </Html>
+        );
+      })}
     </group>
   );
 }

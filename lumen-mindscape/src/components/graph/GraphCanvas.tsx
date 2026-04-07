@@ -19,7 +19,11 @@ export function GraphCanvas({ children }: GraphCanvasProps) {
       }}
       style={{ background: "#0D0C0A" }}
     >
-      <ambientLight intensity={0.4} />
+      {/* Lighting — warm and directional for depth */}
+      <ambientLight intensity={0.5} color="#E8DCC8" />
+      <directionalLight position={[50, 80, 60]} intensity={0.4} color="#C9A84C" />
+      <pointLight position={[50, 50, 30]} intensity={0.3} color="#A09080" distance={100} />
+
       <OrbitControls
         ref={controlsRef}
         enableRotate={true}
@@ -30,6 +34,11 @@ export function GraphCanvas({ children }: GraphCanvasProps) {
         minDistance={5}
         maxDistance={120}
         target={[50, 50, 0]}
+        mouseButtons={{
+          LEFT: THREE.MOUSE.PAN,
+          MIDDLE: THREE.MOUSE.DOLLY,
+          RIGHT: THREE.MOUSE.ROTATE,
+        }}
       />
       {children}
     </Canvas>

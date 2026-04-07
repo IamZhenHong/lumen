@@ -67,7 +67,7 @@ export function ConceptNodes() {
 
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, MAX_INSTANCES]}>
-      <sphereGeometry args={[0.05, 12, 12]} />
+      <sphereGeometry args={[0.3, 12, 12]} />
       <meshStandardMaterial
         vertexColors
         transparent
