@@ -122,3 +122,20 @@ async def delete_capture(
 ):
     db = get_supabase()
     db.table("captures").delete().eq("id", capture_id).eq("user_id", user_id).execute()
+
+
+@router.delete("", status_code=204)
+async def clear_all_data(user_id: str = Depends(get_current_user_id)):
+    """Delete all user data: captures, concepts, connections, syntheses, jobs, chat."""
+    db = get_supabase()
+    db.table("chat_messages").delete().eq("user_id", user_id).execute()
+    db.table("chat_sessions").delete().eq("user_id", user_id).execute()
+    db.table("processing_jobs").delete().eq("user_id", user_id).execute()
+    db.table("syntheses").delete().eq("user_id", user_id).execute()
+    db.table("connections").delete().eq("user_id", user_id).execute()
+    db.table("capture_concepts").delete().in_(
+        "capture_id",
+        [c["id"] for c in db.table("captures").select("id").eq("user_id", user_id).execute().data]
+    ).execute()
+    db.table("concepts").delete().eq("user_id", user_id).execute()
+    db.table("captures").delete().eq("user_id", user_id).execute()
