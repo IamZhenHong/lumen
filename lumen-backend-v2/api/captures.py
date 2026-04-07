@@ -121,6 +121,10 @@ async def delete_capture(
     user_id: str = Depends(get_current_user_id),
 ):
     db = get_supabase()
+    db.table("processing_jobs").delete().eq("capture_id", capture_id).execute()
+    db.table("connections").delete().eq("source_capture_id", capture_id).execute()
+    db.table("connections").delete().eq("target_capture_id", capture_id).execute()
+    db.table("capture_concepts").delete().eq("capture_id", capture_id).execute()
     db.table("captures").delete().eq("id", capture_id).eq("user_id", user_id).execute()
 
 
