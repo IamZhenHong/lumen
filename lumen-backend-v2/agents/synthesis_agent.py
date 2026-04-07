@@ -30,7 +30,14 @@ def detect_coherence(user_id, time_window_days=None):
     if len(concepts_with_emb) < config.COHERENCE_DBSCAN_MIN_SAMPLES:
         return []
 
-    embeddings = np.array([c["embedding"] for c in concepts_with_emb])
+    import json as _json
+
+    def _parse_emb(emb):
+        if isinstance(emb, str):
+            return _json.loads(emb)
+        return emb
+
+    embeddings = np.array([_parse_emb(c["embedding"]) for c in concepts_with_emb])
     norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
     norms[norms == 0] = 1
     embeddings = embeddings / norms
