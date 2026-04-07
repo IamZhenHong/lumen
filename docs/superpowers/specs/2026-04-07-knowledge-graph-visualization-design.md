@@ -49,11 +49,23 @@ Returns the landscape skeleton for initial render. Payload must load in under a 
       "strength": 0.82
     }
   ],
+  "bridges": [
+    {
+      "id": "concept_uuid",
+      "name": "structural analogy",
+      "occurrence_count": 14,
+      "community_ids": ["cluster_0", "cluster_2", "cluster_5"],
+      "position": [0.55, 0.48],
+      "bridge_score": 0.92
+    }
+  ],
   "focus_cluster_id": "cluster_0"
 }
 ```
 
 Landmarks: top 20-30 most connected captures across all clusters.
+
+Bridges: concepts that appear in multiple communities. These are the most navigationally interesting points in the landscape — they connect otherwise separate clusters. `bridge_score` is computed as `len(community_ids) * occurrence_count / max_occurrence`, normalized 0-1. Bridges render at the overview zoom level as slightly larger, slightly brighter concept nodes so the user can spot them immediately and feel pulled toward them. They are visible even when their parent clusters are still rendered as abstract clouds.
 
 #### `GET /api/graph/neighborhood/{id}?depth=2&type=cluster|capture`
 
@@ -88,6 +100,7 @@ Returns full node/edge data for a cluster or capture neighborhood.
   ],
   "connections": [
     {
+      "id": "uuid",
       "source_id": "uuid",
       "target_id": "uuid",
       "connection_type": "semantic",
@@ -99,7 +112,8 @@ Returns full node/edge data for a cluster or capture neighborhood.
     {
       "source_concept_id": "uuid",
       "target_concept_id": "uuid",
-      "shared_capture_count": 3
+      "shared_capture_count": 3,
+      "edge_types": ["semantic", "structural"]
     }
   ]
 }
@@ -110,7 +124,9 @@ Returns full node/edge data for a cluster or capture neighborhood.
 
 #### `GET /api/graph/current-focus`
 
-Returns the subgraph relevant to the user's current focus setting. Same response shape as neighborhood. This is what the graph shows on first open before the user does anything.
+Returns the subgraph most relevant to the user's current focus setting. Same response shape as neighborhood. This is what the graph shows on first open before the user does anything.
+
+Relevance is computed by vector similarity between the user's `current_focus` text (embedded) and each capture's embedding — not by recency. The current focus is a semantic concept, not a time window. A capture from three months ago that is highly relevant to "building a piece where harmonic progression is determined by cellular automaton rules" should rank above a capture from yesterday about an unrelated topic. Returns the top N captures by similarity (default 20) plus their concept satellites and connections.
 
 ### Community Detection & Layout (`graph/layout.py`)
 
@@ -120,7 +136,7 @@ Returns the subgraph relevant to the user's current focus setting. Same response
 - **Concept positioning**: Concepts positioned as small offsets from their parent capture(s). If a concept belongs to multiple captures, positioned at the centroid of those captures with a small jitter.
 - **Frontier detection**: A concept is "frontier" if occurrence in last 2 weeks exceeds prior 2 weeks AND it has fewer than 3 connections. Computed per request.
 - **Recency score**: `1.0 / (1 + days_since_created / 30)` — decays over ~30 days.
-- **Cache**: Layout recomputed on capture creation/deletion (invalidation trigger). Cached in-memory. Overview endpoint serves from cache.
+- **Cache**: Layout cached in-memory. Invalidated by events, not timers — cache is recomputed when a new capture arrives, a capture is deleted, or a connection is committed/dismissed. Stale graph data that omits a connection the user just committed would feel broken. Overview endpoint serves from cache.
 
 ### Database Changes
 
@@ -166,8 +182,8 @@ pages/Graph.tsx                       // Full-screen /graph route
 
 **Edges:**
 
-- `ConnectionEdges`: `LineSegments` with `vertexColors`. Color mapped from strength: `#252018` (weak) to `#7A6530` (strong). Connection type encoded as dash pattern via `LineDashedMaterial` — solid (semantic), dashed (contradicts), dotted (extends/structural).
-- `ConceptEdges`: Thinner, lower opacity. Only rendered when zoomed into a neighborhood.
+- `ConnectionEdges`: `LineSegments` with `vertexColors`. Color mapped from strength: `#252018` (weak) to `#7A6530` (strong). Connection type encoded as dash pattern via `LineDashedMaterial` — solid (semantic), dashed (contradicts), dotted (extends/structural). Analogical edges (`instances_of`, `parallel`) render with a distinct warm gold color (`#B8963E`) regardless of strength — these are the rarest and most valuable connections (cross-domain structural analogies) and must be visually distinguishable at a glance from topic-cluster semantic edges.
+- `ConceptEdges`: Thinner, lower opacity. Only rendered when zoomed into a neighborhood. `edge_types` array from the response determines rendering — if a concept edge carries an analogical type, it gets the same warm gold treatment as analogical capture edges.
 
 **Cluster clouds (unloaded):** `Sprite` with radial gradient texture. Color `#1A1610`, opacity ~0.3, scaled by `node_count`. Positioned at cluster centroid. Replaced by actual nodes when cluster is loaded via zoom.
 
@@ -185,6 +201,8 @@ All colors from the Lumen design system:
 | Weak edges | Dark warm | `#252018` |
 | Strong edges | Gold dark | `#7A6530` |
 | Cluster clouds | Subtle warm | `#1A1610` |
+| Analogical edges | Warm gold | `#B8963E` |
+| Bridge concepts | Bright warm | `#D4B85A` |
 | Frontier glow | Emissive amber | `#C9A84C` at 0.3 emissive |
 
 ### Camera & Zoom (Level of Detail)
@@ -193,7 +211,7 @@ All colors from the Lumen design system:
 
 | Zoom Level | Camera Z | What Renders | Data Source |
 |------------|----------|--------------|-------------|
-| Far | > 50 | Cluster clouds + landmark nodes only | `overview` |
+| Far | > 50 | Cluster clouds + landmark nodes + bridge concepts | `overview` |
 | Mid | 15–50 | Cluster clouds fading, landmark labels, landmark edges | `overview` |
 | Near | < 15 | Full nodes, concept satellites, all edges, node title labels | `neighborhood` |
 
@@ -257,9 +275,9 @@ interface GraphState {
 
 ### Cache Strategy
 
-- `loadedNeighborhoods` persists in zustand for the session. Never re-fetched unless explicit refresh.
-- On new capture creation (detected via existing React Query invalidation), invalidate overview query. Next `/graph` visit re-fetches overview.
-- Navigating away from `/graph` and back does not re-fetch loaded neighborhoods.
+- `loadedNeighborhoods` persists in zustand for the session. Never re-fetched unless invalidated.
+- Cache invalidation is event-driven: when a new capture is created, a capture is deleted, or a connection is committed/dismissed (detected via existing React Query mutation callbacks), all graph queries are invalidated. Next `/graph` visit re-fetches overview and clears loaded neighborhoods.
+- Navigating away from `/graph` and back within the same session does not re-fetch if no invalidation event occurred.
 
 ### Data Flow
 
