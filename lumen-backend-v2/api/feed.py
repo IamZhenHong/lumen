@@ -17,7 +17,7 @@ async def get_feed(
     # Captures (ready only)
     captures_query = (
         db.table("captures")
-        .select("id, title, type, category, processed_content, status, created_at")
+        .select("id, title, type, category, raw_content, processed_content, domain, status, created_at")
         .eq("user_id", user_id)
         .eq("status", "ready")
         .order("created_at", desc=True)
