@@ -14,6 +14,7 @@ async def get_feed(
 ):
     db = get_supabase()
 
+    # Captures (ready only)
     captures_query = (
         db.table("captures")
         .select("id, title, type, category, processed_content, status, created_at")
@@ -26,22 +27,24 @@ async def get_feed(
         captures_query = captures_query.lt("created_at", cursor)
     captures = captures_query.execute().data
 
+    # Connections — pending AND committed (not dismissed)
     connections = (
         db.table("connections")
         .select("*")
         .eq("user_id", user_id)
-        .eq("status", "pending")
+        .neq("status", "dismissed")
         .order("created_at", desc=True)
         .limit(limit)
         .execute()
         .data
     )
 
+    # Syntheses — pending AND committed (not dismissed)
     syntheses = (
         db.table("syntheses")
         .select("*")
         .eq("user_id", user_id)
-        .eq("status", "pending")
+        .neq("status", "dismissed")
         .order("created_at", desc=True)
         .limit(limit)
         .execute()
@@ -50,6 +53,7 @@ async def get_feed(
 
     items: list[FeedItem] = []
 
+    # Pending connections/syntheses get boosted to top
     for conn in connections:
         items.append(FeedItem(type="connection", data=conn, sort_key=conn["created_at"]))
 
@@ -59,11 +63,12 @@ async def get_feed(
     for cap in captures:
         items.append(FeedItem(type="capture", data=cap, sort_key=cap["created_at"]))
 
-    boosted = [i for i in items if i.type in ("connection", "synthesis")]
-    regular = [i for i in items if i.type not in ("connection", "synthesis")]
-    regular.sort(key=lambda x: x.sort_key, reverse=True)
+    # Pending items boosted, everything else by time
+    pending = [i for i in items if i.type in ("connection", "synthesis") and i.data.get("status") == "pending"]
+    rest = [i for i in items if i not in pending]
+    rest.sort(key=lambda x: x.sort_key, reverse=True)
 
-    merged = boosted + regular
+    merged = pending + rest
     merged = merged[:limit]
 
     next_cursor = merged[-1].sort_key if len(merged) == limit else None
