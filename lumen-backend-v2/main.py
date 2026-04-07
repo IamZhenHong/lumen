@@ -11,6 +11,7 @@ from api.chat import router as chat_router
 from api.search import router as search_router
 from api.power_functions import router as power_functions_router
 from api.jobs import router as jobs_router
+from api.graph import router as graph_router
 
 app = FastAPI(title="Lumen API", version="2.0.0")
 
@@ -31,6 +32,7 @@ app.include_router(chat_router, prefix="/api/chat", tags=["chat"])
 app.include_router(search_router, prefix="/api/search", tags=["search"])
 app.include_router(power_functions_router, prefix="/api/power-functions", tags=["power-functions"])
 app.include_router(jobs_router, prefix="/api/jobs", tags=["jobs"])
+app.include_router(graph_router, prefix="/api/graph", tags=["graph"])
 
 
 @app.get("/health")
