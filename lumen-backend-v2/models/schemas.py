@@ -158,3 +158,92 @@ class JobResponse(BaseModel):
     metadata: dict | None = None
     created_at: str
     completed_at: str | None = None
+
+
+# ── Graph Visualization ──────────────────────────────────────────
+
+class ClusterSummary(BaseModel):
+    id: str
+    centroid: list[float]
+    node_count: int
+    top_concepts: list[str]
+    dominant_domain: str | None = None
+
+
+class GraphLandmark(BaseModel):
+    id: str
+    title: str | None = None
+    category: str | None = None
+    cluster_id: str
+    position: list[float]
+    recency_score: float
+    access_count: int
+    concept_ids: list[str]
+
+
+class LandmarkEdge(BaseModel):
+    source_id: str
+    target_id: str
+    connection_type: str
+    strength: float
+
+
+class BridgeConcept(BaseModel):
+    id: str
+    name: str
+    occurrence_count: int
+    community_ids: list[str]
+    position: list[float]
+    bridge_score: float
+
+
+class GraphOverviewResponse(BaseModel):
+    clusters: list[ClusterSummary]
+    landmarks: list[GraphLandmark]
+    landmark_edges: list[LandmarkEdge]
+    bridges: list[BridgeConcept]
+    focus_cluster_id: str | None = None
+
+
+class GraphCapture(BaseModel):
+    id: str
+    title: str | None = None
+    category: str | None = None
+    type: str | None = None
+    cluster_id: str | None = None
+    position: list[float]
+    recency_score: float
+    access_count: int
+    is_frontier: bool = False
+
+
+class GraphConcept(BaseModel):
+    id: str
+    name: str
+    occurrence_count: int
+    parent_capture_ids: list[str]
+    position: list[float]
+    is_frontier: bool = False
+
+
+class GraphConnection(BaseModel):
+    id: str
+    source_id: str
+    target_id: str
+    connection_type: str
+    strength: float
+    reasoning: str | None = None
+
+
+class GraphConceptEdge(BaseModel):
+    source_concept_id: str
+    target_concept_id: str
+    shared_capture_count: int
+    edge_types: list[str]
+
+
+class NeighborhoodResponse(BaseModel):
+    captures: list[GraphCapture]
+    concepts: list[GraphConcept]
+    connections: list[GraphConnection]
+    concept_edges: list[GraphConceptEdge]
