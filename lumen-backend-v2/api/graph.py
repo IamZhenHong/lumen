@@ -61,7 +61,7 @@ async def get_overview(user_id: str = Depends(get_current_user_id)):
     db = get_supabase()
     focus_cluster_id = None
     try:
-        profile = db.table("profiles").select("focus").eq("user_id", user_id).single().execute()
+        profile = db.table("profiles").select("focus").eq("id", user_id).single().execute()
         focus_text = profile.data.get("focus", "") if profile.data else ""
         if focus_text and clusters:
             focus_cluster_id = clusters[0].id
@@ -158,7 +158,7 @@ async def get_current_focus(
 
     # Get user's focus text
     try:
-        profile = db.table("profiles").select("focus").eq("user_id", user_id).single().execute()
+        profile = db.table("profiles").select("focus").eq("id", user_id).single().execute()
         focus_text = profile.data.get("focus", "") if profile.data else ""
     except Exception:
         focus_text = ""
