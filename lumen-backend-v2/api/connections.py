@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends
 from auth import get_current_user_id
 from database import get_supabase
+from graph.layout import invalidate_cache
 
 router = APIRouter()
 
@@ -32,6 +33,7 @@ async def commit_connection(
         .eq("user_id", user_id)
         .execute()
     )
+    invalidate_cache(user_id)
     return result.data[0]
 
 
@@ -48,4 +50,5 @@ async def dismiss_connection(
         .eq("user_id", user_id)
         .execute()
     )
+    invalidate_cache(user_id)
     return result.data[0]

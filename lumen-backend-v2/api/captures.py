@@ -3,6 +3,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from auth import get_current_user_id
 from database import get_supabase
 from models.schemas import CaptureCreate, CaptureCreateResponse, CaptureStatus
+from graph.layout import invalidate_cache
 
 router = APIRouter()
 
@@ -74,6 +75,7 @@ async def create_capture(
     }
     result = db.table("captures").insert(row).execute()
     capture = result.data[0]
+    invalidate_cache(user_id)
     background_tasks.add_task(process_capture_background, capture["id"], user_id)
     return CaptureCreateResponse(id=capture["id"], status=CaptureStatus.pending)
 
@@ -112,7 +114,9 @@ async def get_capture(
     )
     if not result.data:
         raise HTTPException(status_code=404, detail="Capture not found")
-    return result.data
+    capture = result.data
+    db.table("captures").update({"access_count": (capture.get("access_count", 0) or 0) + 1}).eq("id", capture_id).execute()
+    return capture
 
 
 @router.delete("/{capture_id}", status_code=204)
@@ -126,6 +130,7 @@ async def delete_capture(
     db.table("connections").delete().eq("target_capture_id", capture_id).execute()
     db.table("capture_concepts").delete().eq("capture_id", capture_id).execute()
     db.table("captures").delete().eq("id", capture_id).eq("user_id", user_id).execute()
+    invalidate_cache(user_id)
 
 
 @router.delete("", status_code=204)
@@ -143,3 +148,4 @@ async def clear_all_data(user_id: str = Depends(get_current_user_id)):
     ).execute()
     db.table("concepts").delete().eq("user_id", user_id).execute()
     db.table("captures").delete().eq("user_id", user_id).execute()
+    invalidate_cache(user_id)
