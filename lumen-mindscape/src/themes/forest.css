@@ -1,0 +1,32 @@
+/* Theme B — "Deep Forest" */
+/* Dark green-black. Muted sage green accent. A greenhouse at night. */
+[data-theme="forest"] {
+  --bg-primary: 130 18% 4%;
+  --bg-secondary: 130 20% 8%;
+  --bg-tertiary: 130 16% 11%;
+  --text-primary: 100 16% 90%;
+  --text-secondary: 100 12% 56%;
+  --text-muted: 100 6% 34%;
+  --amber: 120 24% 60%;
+  --amber-dim: 120 24% 38%;
+  --amber-text: 120 18% 48%;
+  --border: 130 12% 12%;
+  --border-subtle: 130 10% 9%;
+  --success: 150 42% 28%;
+  --destructive: 0 55% 27%;
+
+  --background: 130 18% 4%;
+  --foreground: 100 16% 90%;
+  --card: 130 20% 8%;
+  --card-foreground: 100 16% 90%;
+  --primary: 120 24% 60%;
+  --primary-foreground: 130 30% 8%;
+  --secondary: 130 16% 11%;
+  --secondary-foreground: 100 16% 90%;
+  --muted: 130 8% 14%;
+  --muted-foreground: 130 10% 35%;
+  --accent: 120 24% 60%;
+  --accent-foreground: 130 30% 8%;
+  --input: 130 20% 8%;
+  --ring: 120 24% 60%;
+}

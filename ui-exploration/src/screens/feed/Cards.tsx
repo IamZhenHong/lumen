@@ -1,4 +1,4 @@
-import { Capture, Connection, Synthesis, Session, Job } from '../../data';
+import type { Capture, Connection, Synthesis, Session, Job } from '../../data';
 
 // ============================================================
 // SHARED CARD COMPONENTS — All five card types

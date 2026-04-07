@@ -1,0 +1,32 @@
+/* Theme A — "Midnight" (baseline spec) */
+/* Warm near-black. Amber accent. The studio at 11pm. */
+[data-theme="midnight"] {
+  --bg-primary: 30 15% 4%;
+  --bg-secondary: 25 14% 8%;
+  --bg-tertiary: 25 12% 11%;
+  --text-primary: 30 20% 90%;
+  --text-secondary: 25 18% 56%;
+  --text-muted: 25 8% 34%;
+  --amber: 42 52% 54%;
+  --amber-dim: 40 35% 33%;
+  --amber-text: 40 30% 50%;
+  --border: 30 12% 12%;
+  --border-subtle: 30 10% 9%;
+  --success: 150 42% 28%;
+  --destructive: 0 55% 27%;
+
+  --background: 30 15% 4%;
+  --foreground: 30 20% 90%;
+  --card: 25 14% 8%;
+  --card-foreground: 30 20% 90%;
+  --primary: 42 52% 54%;
+  --primary-foreground: 30 30% 8%;
+  --secondary: 25 12% 11%;
+  --secondary-foreground: 30 20% 90%;
+  --muted: 25 8% 14%;
+  --muted-foreground: 25 12% 35%;
+  --accent: 42 52% 54%;
+  --accent-foreground: 30 30% 8%;
+  --input: 25 14% 8%;
+  --ring: 42 52% 54%;
+}

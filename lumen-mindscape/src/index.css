@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&display=swap');
+@import './themes/midnight.css';
+@import './themes/forest.css';
+@import './themes/obsidian.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 15% 4%;
+    --foreground: 30 20% 90%;
+
+    --card: 25 14% 8%;
+    --card-foreground: 30 20% 90%;
+
+    --popover: 25 14% 8%;
+    --popover-foreground: 30 20% 90%;
+
+    --primary: 42 52% 54%;
+    --primary-foreground: 30 30% 8%;
+
+    --secondary: 25 12% 11%;
+    --secondary-foreground: 30 20% 90%;
+
+    --muted: 25 8% 14%;
+    --muted-foreground: 25 12% 35%;
+
+    --accent: 42 52% 54%;
+    --accent-foreground: 30 30% 8%;
+
+    --destructive: 0 55% 27%;
+    --destructive-foreground: 30 20% 90%;
+
+    --success: 150 42% 28%;
+
+    --border: 30 12% 12%;
+    --border-subtle: 30 10% 9%;
+    --input: 25 14% 8%;
+    --ring: 42 52% 54%;
+
+    --radius: 8px;
+
+    --amber: 42 52% 54%;
+    --amber-dim: 40 35% 33%;
+    --amber-text: 40 30% 50%;
+
+    --bg-primary: 30 15% 4%;
+    --bg-secondary: 25 14% 8%;
+    --bg-tertiary: 25 12% 11%;
+
+    --text-primary: 30 20% 90%;
+    --text-secondary: 25 18% 56%;
+    --text-muted: 25 8% 34%;
+
+    --sidebar-background: 30 15% 4%;
+    --sidebar-foreground: 25 18% 56%;
+    --sidebar-primary: 42 52% 54%;
+    --sidebar-primary-foreground: 30 30% 8%;
+    --sidebar-accent: 25 12% 11%;
+    --sidebar-accent-foreground: 30 20% 90%;
+    --sidebar-border: 30 12% 12%;
+    --sidebar-ring: 42 52% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-sans-body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .text-lumen-primary {
+    color: hsl(var(--text-primary));
+  }
+
+  .text-lumen-secondary {
+    color: hsl(var(--text-secondary));
+  }
+
+  .text-lumen-muted {
+    color: hsl(var(--text-muted));
+  }
+
+  .text-amber {
+    color: hsl(var(--amber));
+  }
+
+  .text-amber-dim {
+    color: hsl(var(--amber-dim));
+  }
+
+  .bg-lumen-primary {
+    background-color: hsl(var(--bg-primary));
+  }
+
+  .bg-lumen-secondary {
+    background-color: hsl(var(--bg-secondary));
+  }
+
+  .bg-lumen-tertiary {
+    background-color: hsl(var(--bg-tertiary));
+  }
+
+  .bg-amber {
+    background-color: hsl(var(--amber));
+  }
+
+  .border-amber-dim {
+    border-color: hsl(var(--amber-dim));
+  }
+
+  .border-lumen-subtle {
+    border-color: hsl(var(--border-subtle));
+  }
+}
+
+@keyframes pulse-amber {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-amber {
+  animation: pulse-amber 2s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 300ms ease-out forwards;
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 300ms ease-out forwards;
+}
+
+/* Connection card arrival animations */
+@keyframes arrivalSlideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes arrivalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes borderDraw {
+  from { height: 0; }
+  to { height: 100%; }
+}
+
+@keyframes dotPulse {
+  0% { opacity: 1; }
+  40% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@keyframes glowFade {
+  0% { box-shadow: 0 0 12px 2px hsl(var(--amber)); opacity: 1; }
+  100% { box-shadow: 0 0 0px 0px transparent; opacity: 0.6; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+

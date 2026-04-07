@@ -1,0 +1,32 @@
+/* Theme C — "Obsidian" */
+/* Cooler, darker, more neutral. Muted indigo accent. A research terminal. */
+[data-theme="obsidian"] {
+  --bg-primary: 240 6% 4%;
+  --bg-secondary: 240 8% 8%;
+  --bg-tertiary: 240 6% 11%;
+  --text-primary: 230 12% 92%;
+  --text-secondary: 230 8% 56%;
+  --text-muted: 230 4% 34%;
+  --amber: 228 100% 77%;
+  --amber-dim: 228 40% 44%;
+  --amber-text: 228 50% 58%;
+  --border: 240 8% 12%;
+  --border-subtle: 240 6% 9%;
+  --success: 150 42% 28%;
+  --destructive: 0 55% 27%;
+
+  --background: 240 6% 4%;
+  --foreground: 230 12% 92%;
+  --card: 240 8% 8%;
+  --card-foreground: 230 12% 92%;
+  --primary: 228 100% 77%;
+  --primary-foreground: 240 30% 8%;
+  --secondary: 240 6% 11%;
+  --secondary-foreground: 230 12% 92%;
+  --muted: 240 4% 14%;
+  --muted-foreground: 240 6% 35%;
+  --accent: 228 100% 77%;
+  --accent-foreground: 240 30% 8%;
+  --input: 240 8% 8%;
+  --ring: 228 100% 77%;
+}

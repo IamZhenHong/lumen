@@ -44,3 +44,6 @@ CONCEPT_DEDUP_THRESHOLD = 0.85
 
 # CORS
 CORS_ORIGINS = ["http://localhost:5173", "http://localhost:8080"]
+
+# Dev mode: skip JWT auth and use this user ID instead
+DEV_USER_ID = os.environ.get("DEV_USER_ID", "")
