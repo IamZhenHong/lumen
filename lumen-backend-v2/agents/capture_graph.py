@@ -30,10 +30,23 @@ def route_node(state: CaptureState) -> CaptureState:
     return {**state, "capture_type": detected}
 
 
+def _build_craft_str(ctx: dict) -> str:
+    parts = []
+    if ctx.get("craft"):
+        parts.append(f"Craft: {ctx['craft']}")
+    if ctx.get("niche"):
+        parts.append(f"Niche: {ctx['niche']}")
+    if ctx.get("current_focus"):
+        parts.append(f"Current focus: {ctx['current_focus']}")
+    if ctx.get("open_questions"):
+        parts.append(f"Open questions: {', '.join(ctx['open_questions'])}")
+    return "\n".join(parts) if parts else "No craft context available"
+
+
 def extract_node(state: CaptureState) -> CaptureState:
     db = get_supabase()
     db.table("captures").update({"status": "processing"}).eq("id", state["capture_id"]).execute()
-    craft_str = f"{state['craft_context'].get('craft', '')} — {state['craft_context'].get('niche', '')}"
+    craft_str = _build_craft_str(state["craft_context"])
 
     if state["capture_type"] == "url":
         result = extract_url(state["raw_content"], craft_str)
@@ -58,7 +71,7 @@ def embed_node(state: CaptureState) -> CaptureState:
 
 def concept_node(state: CaptureState) -> CaptureState:
     content = state["processed_content"] or state["raw_content"]
-    craft_str = f"{state['craft_context'].get('craft', '')} — {state['craft_context'].get('niche', '')}"
+    craft_str = _build_craft_str(state["craft_context"])
     concepts = identify_concepts(content, craft_str)
     dedup_and_store_concepts(concepts, state["user_id"], state["capture_id"])
     return {**state, "concepts": concepts}
