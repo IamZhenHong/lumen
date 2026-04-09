@@ -1,76 +1,52 @@
 from fastapi import APIRouter, Depends, Query
 from auth import get_current_user_id
 from database import get_supabase
-from models.schemas import FeedResponse, FeedItem
+from models.schemas import FeedResponse, CaptureFeedItem
 
 router = APIRouter()
 
 
 @router.get("", response_model=FeedResponse)
 async def get_feed(
+    craft_id: str = Query(...),
     user_id: str = Depends(get_current_user_id),
     cursor: str | None = None,
     limit: int = Query(default=20, ge=1, le=100),
+    content_type: str | None = None,
+    status: str = "active",
 ):
     db = get_supabase()
 
-    # Captures (ready only)
-    captures_query = (
+    query = (
         db.table("captures")
-        .select("id, title, type, category, raw_content, processed_content, domain, status, created_at")
+        .select(
+            "id, title, raw_content, processed_content, content_type, "
+            "content_type_confidence, source_type, committed, status, "
+            "engagement_score, created_at"
+        )
         .eq("user_id", user_id)
-        .eq("status", "ready")
-        .order("created_at", desc=True)
-        .limit(limit)
+        .eq("craft_id", craft_id)
     )
+
+    if status == "active":
+        query = query.in_("status", ["active", "staged"])
+    else:
+        query = query.eq("status", status)
+
+    if content_type:
+        query = query.eq("content_type", content_type)
     if cursor:
-        captures_query = captures_query.lt("created_at", cursor)
-    captures = captures_query.execute().data
+        query = query.lt("created_at", cursor)
 
-    # Connections — pending AND committed (not dismissed)
-    connections = (
-        db.table("connections")
-        .select("*")
-        .eq("user_id", user_id)
-        .neq("status", "dismissed")
-        .order("created_at", desc=True)
-        .limit(limit)
-        .execute()
-        .data
+    query = query.order("created_at", desc=True).limit(limit)
+    captures = query.execute().data
+
+    items = [CaptureFeedItem(**cap) for cap in captures]
+
+    next_cursor = items[-1].created_at if len(items) == limit else None
+
+    return FeedResponse(
+        items=items,
+        next_cursor=next_cursor,
+        has_more=len(items) == limit,
     )
-
-    # Syntheses — pending AND committed (not dismissed)
-    syntheses = (
-        db.table("syntheses")
-        .select("*")
-        .eq("user_id", user_id)
-        .neq("status", "dismissed")
-        .order("created_at", desc=True)
-        .limit(limit)
-        .execute()
-        .data
-    )
-
-    items: list[FeedItem] = []
-
-    # Pending connections/syntheses get boosted to top
-    for conn in connections:
-        items.append(FeedItem(type="connection", data=conn, sort_key=conn["created_at"]))
-
-    for synth in syntheses:
-        items.append(FeedItem(type="synthesis", data=synth, sort_key=synth["created_at"]))
-
-    for cap in captures:
-        items.append(FeedItem(type="capture", data=cap, sort_key=cap["created_at"]))
-
-    # Pending items boosted, everything else by time
-    pending = [i for i in items if i.type in ("connection", "synthesis") and i.data.get("status") == "pending"]
-    rest = [i for i in items if i not in pending]
-    rest.sort(key=lambda x: x.sort_key, reverse=True)
-
-    merged = pending + rest
-    merged = merged[:limit]
-
-    next_cursor = merged[-1].sort_key if len(merged) == limit else None
-
-    return FeedResponse(items=merged, next_cursor=next_cursor, has_more=len(merged) == limit)
