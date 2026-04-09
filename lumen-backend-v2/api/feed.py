@@ -13,6 +13,7 @@ async def get_feed(
     cursor: str | None = None,
     limit: int = Query(default=20, ge=1, le=100),
     content_type: str | None = None,
+    committed: bool | None = None,
     status: str = "active",
 ):
     db = get_supabase()
@@ -35,6 +36,8 @@ async def get_feed(
 
     if content_type:
         query = query.eq("content_type", content_type)
+    if committed is not None:
+        query = query.eq("committed", committed)
     if cursor:
         query = query.lt("created_at", cursor)
 

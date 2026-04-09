@@ -50,6 +50,8 @@ def run_capture_pipeline(
     _complete_job(db, extraction_job["id"])
 
     # --- Step 2: Semantic embedding ---
+    # Reuse concept_extraction job type — no separate embedding type in schema.
+    # The two jobs for one capture are distinguishable by created_at order.
     embedding_job = db.table("jobs").insert({
         "user_id": user_id,
         "craft_id": craft_id,

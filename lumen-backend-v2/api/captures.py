@@ -98,11 +98,14 @@ async def get_capture(
         raise HTTPException(status_code=404, detail="Capture not found")
 
     capture = result.data
+    from datetime import datetime, timezone
+    new_count = (capture.get("access_count") or 0) + 1
     db.table("captures").update({
-        "access_count": (capture.get("access_count") or 0) + 1,
-        "last_accessed_at": "now()",
+        "access_count": new_count,
+        "last_accessed_at": datetime.now(timezone.utc).isoformat(),
     }).eq("id", capture_id).execute()
 
+    capture["access_count"] = new_count
     return capture
 
 
@@ -130,4 +133,6 @@ async def update_capture(
         .eq("user_id", user_id)
         .execute()
     )
-    return result.data[0] if result.data else {}
+    if not result.data:
+        raise HTTPException(status_code=404, detail="Capture not found")
+    return result.data[0]
