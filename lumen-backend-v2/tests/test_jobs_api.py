@@ -19,6 +19,9 @@ def _mock_db():
     db.eq.return_value = db
     db.order.return_value = db
     db.limit.return_value = db
+    db.is_.return_value = db
+    db.insert.return_value = db
+    db.update.return_value = db
     return db
 
 
@@ -56,3 +59,32 @@ def test_list_jobs_filter_by_status(client):
         resp = client.get("/api/jobs?craft_id=craft-1&status=failed")
     assert resp.status_code == 200
     assert len(resp.json()) == 0
+
+
+SAMPLE_CAPTURE_FOR_BACKFILL = {
+    "id": "cap-1",
+    "processed_content": "Enriched content about constraints.",
+    "craft_id": "craft-1",
+}
+
+
+def test_backfill_structural(client):
+    db = _mock_db()
+    db.execute.return_value = MagicMock(data=[SAMPLE_CAPTURE_FOR_BACKFILL])
+    with patch("api.jobs.get_supabase", return_value=db), \
+         patch("api.jobs.extract_structure", return_value={
+             "mechanism_type": "test",
+             "dynamic_type": "test",
+             "structural_role": "test",
+             "abstract_pattern": "test pattern",
+             "analogical_domains": ["domain1"],
+         }), \
+         patch("api.jobs.embed_structure", return_value=[0.1] * 1536):
+        resp = client.post("/api/jobs/backfill-structural?craft_id=craft-1")
+    assert resp.status_code == 200
+    assert resp.json()["processed"] >= 0
+
+
+def test_backfill_structural_requires_craft_id(client):
+    resp = client.post("/api/jobs/backfill-structural")
+    assert resp.status_code == 422
