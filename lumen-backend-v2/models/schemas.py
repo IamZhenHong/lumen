@@ -1,249 +1,129 @@
-from pydantic import BaseModel
-from enum import Enum
+from pydantic import BaseModel, field_validator
+
+SOURCE_TYPES = ("user", "ai_generated", "external")
+CONTENT_TYPES = ("note", "reflection", "insight", "question", "reference", "framework", "synthesis")
+CAPTURE_STATUSES = ("staged", "active", "archived")
+JOB_TYPES = (
+    "concept_extraction", "structural_extraction", "connection_detection",
+    "coherence_synthesis", "community_detection", "temporal_pattern_detection",
+    "style_model_update", "graph_snapshot", "illuminating_encounter", "deduplication",
+)
+JOB_STATUSES = ("queued", "running", "complete", "failed")
 
 
-class CaptureType(str, Enum):
-    text = "text"
-    url = "url"
-    voice = "voice"
-    image = "image"
-
-
-class CaptureCategory(str, Enum):
-    note = "note"
-    reference = "reference"
-    reflection = "reflection"
-    uncategorized = "uncategorized"
-
-
-class CaptureStatus(str, Enum):
-    pending = "pending"
-    processing = "processing"
-    ready = "ready"
-    error = "error"
-
-
-class ConnectionType(str, Enum):
-    semantic = "semantic"
-    structural = "structural"
-    extends = "extends"
-    contradicts = "contradicts"
-    instances_of = "instances_of"
-    parallel = "parallel"
-
-
-class ConnectionStatus(str, Enum):
-    pending = "pending"
-    committed = "committed"
-    dismissed = "dismissed"
-
-
-class SynthesisStatus(str, Enum):
-    pending = "pending"
-    committed = "committed"
-    dismissed = "dismissed"
-
-
-class ProfileResponse(BaseModel):
-    id: str
-    craft: str
+class CraftCreate(BaseModel):
+    name: str
     niche: str | None = None
     current_focus: str | None = None
     open_questions: list[str] = []
+    domain_context: str | None = None
 
 
-class ProfileUpdate(BaseModel):
-    craft: str | None = None
+class CraftResponse(BaseModel):
+    id: str
+    user_id: str
+    name: str
     niche: str | None = None
     current_focus: str | None = None
-    open_questions: list[str] | None = None
-
-
-class CaptureCreate(BaseModel):
-    raw_content: str
-    type: CaptureType = CaptureType.text
-
-
-class CaptureCreateResponse(BaseModel):
-    id: str
-    status: CaptureStatus
-
-
-class FeedItem(BaseModel):
-    type: str
-    data: dict
-    sort_key: str
-
-
-class FeedResponse(BaseModel):
-    items: list[FeedItem]
-    next_cursor: str | None = None
-    has_more: bool = False
-
-
-class ConnectionResponse(BaseModel):
-    id: str
-    user_id: str
-    source_capture_id: str
-    target_capture_id: str
-    connection_type: ConnectionType
-    reasoning: str
-    strength: float
-    status: ConnectionStatus
-    created_at: str
-    resolved_at: str | None = None
-
-
-class SynthesisResponse(BaseModel):
-    id: str
-    user_id: str
-    type: str
-    content: str
-    source_capture_ids: list[str] = []
-    status: SynthesisStatus
-    created_at: str
-
-
-class ChatSessionCreate(BaseModel):
-    title: str | None = None
-
-
-class ChatSessionResponse(BaseModel):
-    id: str
-    user_id: str
-    title: str | None = None
+    open_questions: list[str] = []
+    domain_context: str | None = None
     created_at: str
     updated_at: str
 
 
-class ChatMessageSend(BaseModel):
-    content: str
-    context_capture_ids: list[str] = []
+class CaptureCreate(BaseModel):
+    raw_content: str
+    craft_id: str
+    source_type: str = "user"
+    content_type: str | None = None
+    source_url: str | None = None
+
+    @field_validator("source_type")
+    @classmethod
+    def validate_source_type(cls, v: str) -> str:
+        if v not in SOURCE_TYPES:
+            raise ValueError(f"source_type must be one of {SOURCE_TYPES}")
+        return v
+
+    @field_validator("content_type")
+    @classmethod
+    def validate_content_type(cls, v: str | None) -> str | None:
+        if v is not None and v not in CONTENT_TYPES:
+            raise ValueError(f"content_type must be one of {CONTENT_TYPES}")
+        return v
 
 
-class ChatMessageResponse(BaseModel):
+class CaptureCreateResponse(BaseModel):
     id: str
-    session_id: str
-    role: str
-    content: str
-    context_capture_ids: list[str] = []
+    status: str
+
+
+class CaptureUpdate(BaseModel):
+    content_type: str | None = None
+    status: str | None = None
+
+    @field_validator("content_type")
+    @classmethod
+    def validate_content_type(cls, v: str | None) -> str | None:
+        if v is not None and v not in CONTENT_TYPES:
+            raise ValueError(f"content_type must be one of {CONTENT_TYPES}")
+        return v
+
+    @field_validator("status")
+    @classmethod
+    def validate_status(cls, v: str | None) -> str | None:
+        if v is not None and v not in CAPTURE_STATUSES:
+            raise ValueError(f"status must be one of {CAPTURE_STATUSES}")
+        return v
+
+
+class CaptureResponse(BaseModel):
+    id: str
+    craft_id: str
+    raw_content: str
+    processed_content: str | None = None
+    title: str | None = None
+    source_url: str | None = None
+    source_type: str
+    content_type: str
+    content_type_confidence: float | None = None
+    committed: bool
+    status: str
+    engagement_score: float
+    access_count: int
+    last_accessed_at: str | None = None
+    created_at: str
+    updated_at: str | None = None
+
+
+class CaptureFeedItem(BaseModel):
+    id: str
+    title: str | None = None
+    raw_content: str
+    processed_content: str | None = None
+    content_type: str
+    content_type_confidence: float | None = None
+    source_type: str
+    committed: bool
+    status: str
+    engagement_score: float
     created_at: str
 
 
-class SearchResult(BaseModel):
-    id: str
-    title: str | None = None
-    processed_content: str | None = None
-    similarity: float
-    type: str
-
-
-class SearchResponse(BaseModel):
-    results: list[SearchResult]
-    query: str
-    count: int
-
-
-class BridgeRequest(BaseModel):
-    capture_id: str
+class FeedResponse(BaseModel):
+    items: list[CaptureFeedItem]
+    next_cursor: str | None = None
+    has_more: bool = False
 
 
 class JobResponse(BaseModel):
     id: str
-    user_id: str
-    capture_id: str | None = None
-    type: str
+    craft_id: str
+    job_type: str
     status: str
+    input_capture_ids: list[str] = []
+    output_capture_id: str | None = None
     error_message: str | None = None
-    metadata: dict | None = None
-    created_at: str
+    started_at: str | None = None
     completed_at: str | None = None
-
-
-# ── Graph Visualization ──────────────────────────────────────────
-
-class ClusterSummary(BaseModel):
-    id: str
-    centroid: list[float]
-    node_count: int
-    top_concepts: list[str]
-    dominant_domain: str | None = None
-
-
-class GraphLandmark(BaseModel):
-    id: str
-    title: str | None = None
-    category: str | None = None
-    cluster_id: str
-    position: list[float]
-    recency_score: float
-    access_count: int
-    concept_ids: list[str]
-
-
-class LandmarkEdge(BaseModel):
-    source_id: str
-    target_id: str
-    connection_type: str
-    strength: float
-
-
-class BridgeConcept(BaseModel):
-    id: str
-    name: str
-    occurrence_count: int
-    community_ids: list[str]
-    position: list[float]
-    bridge_score: float
-
-
-class GraphOverviewResponse(BaseModel):
-    clusters: list[ClusterSummary]
-    landmarks: list[GraphLandmark]
-    landmark_edges: list[LandmarkEdge]
-    bridges: list[BridgeConcept]
-    focus_cluster_id: str | None = None
-
-
-class GraphCapture(BaseModel):
-    id: str
-    title: str | None = None
-    category: str | None = None
-    type: str | None = None
-    cluster_id: str | None = None
-    position: list[float]
-    recency_score: float
-    access_count: int
-    is_frontier: bool = False
-
-
-class GraphConcept(BaseModel):
-    id: str
-    name: str
-    occurrence_count: int
-    parent_capture_ids: list[str]
-    position: list[float]
-    is_frontier: bool = False
-
-
-class GraphConnection(BaseModel):
-    id: str
-    source_id: str
-    target_id: str
-    connection_type: str
-    strength: float
-    reasoning: str | None = None
-
-
-class GraphConceptEdge(BaseModel):
-    source_concept_id: str
-    target_concept_id: str
-    shared_capture_count: int
-    edge_types: list[str]
-
-
-class NeighborhoodResponse(BaseModel):
-    captures: list[GraphCapture]
-    concepts: list[GraphConcept]
-    connections: list[GraphConnection]
-    concept_edges: list[GraphConceptEdge]
+    created_at: str
